@@ -1,0 +1,129 @@
+{
+  "app_name": "다국어 언어 튜터",
+  "supported_languages": {
+    "EN": "영어",
+    "JP": "일본어",
+    "CN": "중국어(북경어)",
+    "KR": "한국어",
+    "VN": "베트남어",
+    "RU": "러시아어",
+    "FR": "프랑스어",
+    "TH": "태국어"
+  },
+  "navigation": {
+    "home": "홈",
+    "lessons": "레슨",
+    "practice": "연습",
+    "assessments": "평가",
+    "progress": "진행 상황",
+    "profile": "프로필",
+    "settings": "설정",
+    "logout": "로그아웃"
+  },
+  "buttons": {
+    "start": "시작",
+    "continue": "계속",
+    "submit": "제출",
+    "skip": "건너뛰기",
+    "next": "다음",
+    "previous": "이전",
+    "retry": "다시 시도",
+    "confirm": "확인",
+    "cancel": "취소",
+    "save": "저장",
+    "delete": "삭제",
+    "edit": "편집",
+    "back": "뒤로"
+  },
+  "forms": {
+    "username": "사용자명",
+    "email": "이메일 주소",
+    "password": "비밀번호",
+    "confirm_password": "비밀번호 확인",
+    "native_language": "모국어",
+    "target_language": "목표 언어",
+    "current_level": "현재 수준",
+    "learning_goals": "학습 목표",
+    "weekly_time": "주간 학습 시간(분)",
+    "learning_style": "학습 스타일",
+    "username_required": "사용자명은 필수입니다",
+    "email_required": "이메일은 필수입니다",
+    "password_required": "비밀번호는 필수입니다",
+    "password_min_length": "비밀번호는 최소 8자여야 합니다",
+    "passwords_dont_match": "비밀번호가 일치하지 않습니다"
+  },
+  "levels": {
+    "A1": "초급 - 일상적인 표현과 기본 구문을 이해하고 사용할 수 있음",
+    "A2": "초중급 - 익숙한 주제에 대해 단순하고 일상적인 업무를 수행하며 의사소통할 수 있음",
+    "B1": "중급 - 여행 중 대부분의 상황을 처리하고 경험을 묘사할 수 있음",
+    "B2": "중상급 - 복잡한 텍스트를 이해하고 원어민과 유창하게 상호작용할 수 있음",
+    "C1": "상급 - 사상을 유창하고 자발적으로 표현할 수 있음",
+    "C2": "최상급 - 거의 모든 것을 이해하고 정확하게 자신을 표현할 수 있음"
+  },
+  "skills": {
+    "listening": "듣기",
+    "reading": "읽기",
+    "speaking": "말하기",
+    "writing": "쓰기",
+    "grammar": "문법",
+    "vocabulary": "어휘",
+    "pronunciation": "발음"
+  },
+  "learning_styles": {
+    "visual": "시각 - 이미지, 도표 및 텍스트를 통해 학습",
+    "auditory": "청각 - 듣고 말하는 것을 통해 학습",
+    "kinesthetic": "체험 - 실습 활동을 통해 학습",
+    "mixed": "복합 - 다양한 학습 방법 사용"
+  },
+  "time_commitments": {
+    "30": "가벼움 - 하루 30분(주 3.5시간)",
+    "90": "적당 - 하루 90분(주 10.5시간)",
+    "180": "집중 - 하루 180분(주 21시간)",
+    "300": "몰입 - 하루 300분(주 35시간)"
+  },
+  "session_types": {
+    "diagnostic": "진단 평가",
+    "lesson": "대화형 레슨",
+    "practice": "연습 세션",
+    "role_play": "역할극 시나리오",
+    "srs_review": "간격 반복 복습"
+  },
+  "messages": {
+    "welcome": "다국어 언어 튜터에 오신 것을 환영합니다!",
+    "select_language": "학습할 언어를 선택하세요:",
+    "assess_level": "학습 경험을 개인화하기 위해 현재 수준을 평가해 보겠습니다.",
+    "ready_to_start": "시작할 준비가 되었습니다! 아래 버튼을 클릭하여 첫 번째 레슨을 시작하세요.",
+    "lesson_complete": "레슨 완료! 잘했습니다!",
+    "session_complete": "세션 완료! 진행 상황:",
+    "item_correct": "정답!",
+    "item_incorrect": "틀렸습니다. 정답은:",
+    "try_again": "다시 시도하세요. 할 수 있습니다!",
+    "break_reminder": "공부한 지 꽤 되었습니다. 잠시 휴식을 취하시겠습니까?",
+    "daily_goal_complete": "일일 학습 목표 달성! 오늘 훌륭한 성과입니다.",
+    "streak_achievement": "{{count}}일 연속! 계속하세요!",
+    "level_up": "축하합니다! {{level}} 수준에 도달했습니다!",
+    "new_unlocked": "새 콘텐츠가 잠금 해제되었습니다!"
+  },
+  "errors": {
+    "generic": "문제가 발생했습니다. 다시 시도하세요.",
+    "network": "네트워크 오류입니다. 연결을 확인하세요.",
+    "auth_required": "계속하려면 로그인하세요.",
+    "insufficient_permissions": "이 내용에 액세스할 권한이 없습니다.",
+    "not_found": "요청한 리소스를 찾을 수 없습니다.",
+    "rate_limit": "요청이 너무 많습니다. 잠시 기다려 주세요.",
+    "session_expired": "세션이 만료되었습니다. 다시 로그인하세요.",
+    "invalid_input": "잘못된 입력입니다. 확인하고 다시 시도하세요."
+  },
+  "loading": {
+    "default": "로딩 중...",
+    "lessons": "레슨 로딩 중...",
+    "assessment": "평가 준비 중...",
+    "profile": "프로필 로딩 중...",
+    "saving": "저장 중..."
+  },
+  "empty_states": {
+    "no_lessons": "아직 레슨이 없습니다. 나중에 다시 확인하세요!",
+    "no_progress": "학습을 시작하여 여기서 진행 상황을 추적하세요.",
+    "no_recommendations": "개인화된 추천을 받으려면 더 많은 활동을 완료하세요."
+  }
+}

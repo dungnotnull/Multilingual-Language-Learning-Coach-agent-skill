@@ -1,0 +1,129 @@
+{
+  "app_name": "多语言语言导师",
+  "supported_languages": {
+    "EN": "英语",
+    "JP": "日语",
+    "CN": "中文（普通话）",
+    "KR": "韩语",
+    "VN": "越南语",
+    "RU": "俄语",
+    "FR": "法语",
+    "TH": "泰语"
+  },
+  "navigation": {
+    "home": "首页",
+    "lessons": "课程",
+    "practice": "练习",
+    "assessments": "测试",
+    "progress": "进度",
+    "profile": "个人资料",
+    "settings": "设置",
+    "logout": "退出"
+  },
+  "buttons": {
+    "start": "开始",
+    "continue": "继续",
+    "submit": "提交",
+    "skip": "跳过",
+    "next": "下一个",
+    "previous": "上一个",
+    "retry": "重试",
+    "confirm": "确认",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "back": "返回"
+  },
+  "forms": {
+    "username": "用户名",
+    "email": "电子邮件",
+    "password": "密码",
+    "confirm_password": "确认密码",
+    "native_language": "母语",
+    "target_language": "目标语言",
+    "current_level": "当前水平",
+    "learning_goals": "学习目标",
+    "weekly_time": "每周学习时间（分钟）",
+    "learning_style": "学习风格",
+    "username_required": "用户名是必填项",
+    "email_required": "电子邮件是必填项",
+    "password_required": "密码是必填项",
+    "password_min_length": "密码必须至少8个字符",
+    "passwords_dont_match": "密码不匹配"
+  },
+  "levels": {
+    "A1": "初学者 - 能理解和运用熟悉的日常表达和基本短语",
+    "A2": "初级 - 能在熟悉的话题中进行简单、例行的交流",
+    "B1": "中级 - 能在旅行时处理大多数情况并描述经历",
+    "B2": "中高级 - 能理解复杂文本并流畅地与母语者交流",
+    "C1": "高级 - 能流利、自然地表达想法",
+    "C2": "精通 - 能理解几乎所有内容并能精确表达自己"
+  },
+  "skills": {
+    "listening": "听力",
+    "reading": "阅读",
+    "speaking": "口语",
+    "writing": "写作",
+    "grammar": "语法",
+    "vocabulary": "词汇",
+    "pronunciation": "发音"
+  },
+  "learning_styles": {
+    "visual": "视觉 - 通过图像、图表和文字学习效果最好",
+    "auditory": "听觉 - 通过听和说学习效果最好",
+    "kinesthetic": "动觉 - 通过实践活动学习效果最好",
+    "mixed": "混合 - 使用各种学习方法"
+  },
+  "time_commitments": {
+    "30": "轻松 - 30分钟/天（每周3.5小时）",
+    "90": "适中 - 90分钟/天（每周10.5小时）",
+    "180": "强化 - 180分钟/天（每周21小时）",
+    "300": "沉浸 - 300分钟/天（每周35小时）"
+  },
+  "session_types": {
+    "diagnostic": "诊断评估",
+    "lesson": "互动课程",
+    "practice": "练习环节",
+    "role_play": "角色扮演情景",
+    "srs_review": "间隔重复复习"
+  },
+  "messages": {
+    "welcome": "欢迎使用多语言语言导师！",
+    "select_language": "选择您想学习的语言：",
+    "assess_level": "让我们评估您当前的水平，为您定制学习体验。",
+    "ready_to_start": "准备开始！点击下面的按钮开始您的第一课。",
+    "lesson_complete": "课程完成！做得好！",
+    "session_complete": "环节完成！以下是您的进度：",
+    "item_correct": "正确！",
+    "item_incorrect": "不太对。正确答案是：",
+    "try_again": "再试一次。你能做到的！",
+    "break_reminder": "您已经学习了一段时间。要休息一下吗？",
+    "daily_goal_complete": "每日学习目标达成！今天表现出色。",
+    "streak_achievement": "连续{{count}}天！继续保持！",
+    "level_up": "恭喜您已达到{{level}}水平！",
+    "new_unlocked": "新内容已解锁！"
+  },
+  "errors": {
+    "generic": "出了点问题。请再试一次。",
+    "network": "网络错误。请检查您的连接。",
+    "auth_required": "请登录以继续。",
+    "insufficient_permissions": "您没有权限访问此内容。",
+    "not_found": "未找到请求的资源。",
+    "rate_limit": "请求过多。请稍等片刻。",
+    "session_expired": "您的会话已过期。请重新登录。",
+    "invalid_input": "输入无效。请检查并重试。"
+  },
+  "loading": {
+    "default": "加载中...",
+    "lessons": "正在加载课程...",
+    "assessment": "正在准备测试...",
+    "profile": "正在加载个人资料...",
+    "saving": "正在保存..."
+  },
+  "empty_states": {
+    "no_lessons": "还没有课程。请稍后再查看！",
+    "no_progress": "开始学习以在这里追踪您的进度。",
+    "no_recommendations": "完成更多活动以获得个性化推荐。"
+  }
+}

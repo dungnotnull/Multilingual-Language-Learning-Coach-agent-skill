@@ -1,0 +1,353 @@
+{
+  "language_pair": {
+    "source": "EN",
+    "target": "JP",
+    "source_name": "English",
+    "target_name": "Japanese"
+  },
+  "analysis_summary": {
+    "difficulty_level": "high",
+    "estimated_hours_to_b2": "2200",
+    "key_challenges": [
+      "Completely different writing systems (Hiragana, Katakana, Kanji)",
+      "SOV word order vs English SVO",
+      "Subject-drop tendency in Japanese",
+      "Complex honorifics system",
+      "Pitch accent (non-existent in English)",
+      "Particles marking grammatical relations"
+    ],
+    "advantages": [
+      "Both have subject-verb-object (or subject-object-verb) basic structure",
+      "Similar concept of tense (past/non-past distinction)",
+      "English loanwords in Japanese (katakana words)"
+    ]
+  },
+  "phonology": {
+    "consonants": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese lacks /θ/ (think) and /ð/ (this) - speakers substitute /s/ and /z/",
+        "Japanese /r/ is an alveolar tap, not English /r/ or /l/",
+        "No distinction between /l/ and /r/ in Japanese",
+        "Japanese consonants are never syllable-final (except /n/)",
+        "English consonant clusters (str, spl, nts) don't exist in Japanese"
+      ],
+      "teaching_priority": "critical",
+      "common_errors": [
+        "Schwa sound /ə/ often replaced by full vowel",
+        "Final consonants get vowel appended (desku → desk)",
+        "th/s confusion: 'sink' for 'think', 'zose' for 'those'",
+        "r/l confusion: 'light' → 'right', 'read' → 'lead'"
+      ]
+    },
+    "vowels": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese has 5 vowel qualities vs English 12+",
+        "Japanese vowels are all monophthongs (no diphthongs)",
+        "No distinction between /ɪ/ and /i/ (ship vs sheep)",
+        "No distinction between /æ/ and /ɛ/ (bad vs bed)",
+        "English /ə/ (schwa) doesn't exist in Japanese"
+      ],
+      "teaching_priority": "high",
+      "common_errors": [
+        "Bit/beet confusion: 'ship' sounds like 'sheep'",
+        "Bad/bed confusion: 'sat' sounds like 'set'",
+        "Diphthongs become monophthongs: 'go' → 'goh'",
+        "Schwa insertion: 'movie' → 'movī'"
+      ]
+    },
+    "prosody": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese is pitch-accented, English is stress-accented",
+        "Japanese has moraic timing, English stress-timed",
+        "English intonation contours differ significantly",
+        "Japanese sentence-final particles affect prosody"
+      ],
+      "teaching_priority": "medium"
+    },
+    "recommendations": [
+      "Teach English vowel pairs with minimal pairs (ship/sheep, bad/bed)",
+      "Use contrastive drilling for th sounds and r/l distinction",
+      "Teach schwa as the 'lazy' vowel",
+      "Practice consonant clusters with backward build-up",
+      "Teach English stress patterns with kinesthetic tapping"
+    ]
+  },
+  "grammar": {
+    "word_order": {
+      "interference": "negative",
+      "description": "English SVO vs Japanese SOV",
+      "examples": [
+        {
+          "english": "I eat sushi.",
+          "japanese": "Watashi wa sushi o taberu.",
+          "literal": "I topic sushi object eat.",
+          "word_order_issue": "Verb comes last in Japanese"
+        },
+        {
+          "english": "Yesterday, I went to the store.",
+          "japanese": "Kinō, mise e ikimashita.",
+          "literal": "Yesterday, store to went.",
+          "word_order_issue": "Time expressions can be flexible"
+        }
+      ],
+      "teaching_priority": "critical"
+    },
+    "articles": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese has no articles (a/an/the)",
+        "Speakers may omit articles or use them incorrectly",
+        "Concept of definiteness is unfamiliar"
+      ],
+      "common_errors": [
+        "I bought car. (missing article)",
+        "Please give me the pen. (the instead of a)",
+        "I like the dogs. (general statement with the)"
+      ],
+      "teaching_priority": "high",
+      "recommendations": [
+        "Teach article decision trees",
+        "Use color-coding for article patterns",
+        "Practice with noun phrase scaffolding"
+      ]
+    },
+    "pronouns_and_subjects": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese frequently drops subjects when understood",
+        "Japanese pronouns are less used than English",
+        "Different pronouns for formality levels (watashi, ore, boku)"
+      ],
+      "common_errors": [
+        "Went to store yesterday. (missing I)",
+        "My mother, she is teacher. (redundant pronoun)",
+        "Inappropriate pronoun choice in formal contexts"
+      ],
+      "teaching_priority": "high"
+    },
+    "tense_and_aspect": {
+      "interference": "mixed",
+      "challenges": [
+        "Japanese has only past/non-past distinction",
+        "English perfect aspects don't exist in Japanese",
+        "Japanese progressive form differs in usage"
+      ],
+      "common_errors": [
+        "I am in Tokyo since 2020. (present perfect required)",
+        "I have eaten lunch yesterday. (past simple required)",
+        "I knowing him for years. (continuous vs perfect)"
+      ],
+      "teaching_priority": "medium"
+    },
+    "questions": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese uses particle ka for questions (no word order change)",
+        "English requires auxiliary inversion (do-support)",
+        "Yes/no questions vs wh-questions structure"
+      ],
+      "examples": [
+        {
+          "english": "Do you like sushi?",
+          "japanese": "Sushi o tabemasu ka?",
+          "literal": "Sushi object eat-question?",
+          "challenge": "No do-support, word order doesn't change"
+        },
+        {
+          "english": "What did you eat?",
+          "japanese": "Nani o tabemashita ka?",
+          "literal": "What object ate-past question?",
+          "challenge": "Wh- word doesn't move to front"
+        }
+      ],
+      "teaching_priority": "high"
+    },
+    "recommendations": [
+      "Teach SVO structure with color-coded sentences",
+      "Use transformation drills (statement → question)",
+      "Teach article rules with decision flowcharts",
+      "Practice subject pronoun insertion",
+      "Contrast progressive vs perfect with timelines"
+    ]
+  },
+  "vocabulary": {
+    "cognates": {
+      "true_friends": [
+        "computer → konpyūta (コンピュータ)",
+        "coffee → kōhī (コーヒー)",
+        "taxi → takushī (タクシー)"
+      ],
+      "false_friends": [],
+      "teaching_notes": "Many English loanwords in Japanese but adapted to Japanese phonology"
+    },
+    "word_formation": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese is agglutinative (suffixes added to root)",
+        "English has many prefix-root-suffix combinations",
+        "Japanese compound words differ from English"
+      ],
+      "examples": [
+        "Japanese: densha (electric-train) = train",
+        "English compounds: toothpaste, sunglasses (no Japanese equivalent)"
+      ]
+    },
+    "lexical_gaps": {
+      "concepts_in_english_not_japanese": [
+        "Sibling distinction (ani/otōto vs brother)",
+        "Counting system differences (hitotsu/futatsu vs one/two)",
+        "Concept of 'privacy' differs culturally"
+      ],
+      "concepts_in_japanese_not_english": [
+        "Nuance words (yorokobi, ureshii, tanoshimi - all 'happy' distinctions)",
+        "Honorific vocabulary separate from regular forms",
+        "Seasonal concepts (momiji, sakura)"
+      ]
+    }
+  },
+  "pragmatics": {
+    "politeness": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese has extensive honorific system (sonkeigo, kenjougo)",
+        "English politeness more situational than hierarchical",
+        "Directness differs (Japanese more indirect)"
+      ],
+      "examples": [
+        "Japanese: 'Sumimasen, but it would be difficult...' (refusal)",
+        "English: 'No, I can't.' (more direct refusal)",
+        "Japanese: 'It is a little difficult.' (soft no)",
+        "English expects clearer yes/no responses"
+      ],
+      "teaching_priority": "high"
+    },
+    "requesting": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese requests are highly indirect",
+        "English uses modal verbs for politeness",
+        "Different backchanneling conventions"
+      ],
+      "examples": [
+        "Japanese: 'Could you possibly lend me...?' (very formal)",
+        "English: 'Can I borrow...?' (casual)",
+        "Japanese hesitation markers differ (eto, ano)"
+      ]
+    },
+    "turn_taking": {
+      "interference": "negative",
+      "challenges": [
+        "Japanese uses more backchannels (aizuchi)",
+        "Silence functions differently",
+        "Interruption patterns differ"
+      ],
+      "teaching_priority": "medium"
+    }
+  },
+  "writing_system": {
+    "challenges": [
+      "Three scripts: Hiragana, Katakana, Kanji",
+      "Kanji have multiple readings (on-yomi, kun-yomi)",
+      "No spaces in Japanese writing",
+      "Vertical vs horizontal writing"
+    ],
+    "teaching_priority": "critical",
+    "recommendations": [
+      "Teach scripts gradually: Hiragana first, then Katakana, then Kanji",
+      "Use mnemonic devices for Kanji",
+      "Practice reading with spaced repetition",
+      "Teach Kanji components (radicals) for recognition"
+    ]
+  },
+  "pedagogical_recommendations": {
+    "sequence": [
+      {
+        "stage": "beginner (A1)",
+        "focus": [
+          "Master Japanese pronunciation early (vowels, r/l distinction)",
+          "Learn basic particle usage (wa, ga, o, ni, de)",
+          "Practice simple sentence structures (SVO conversion)",
+          "Learn basic greetings and formulas"
+        ]
+      },
+      {
+        "stage": "elementary (A2)",
+        "focus": [
+          "Te-form and nai-form verb conjugations",
+          "Basic politeness levels (desu/masu form)",
+          "Ask and answer questions",
+          "Handle simple transactions"
+        ]
+      },
+      {
+        "stage": "intermediate (B1)",
+        "focus": [
+          "Complex sentence structures (relative clauses)",
+          "Humble and honorific forms basics",
+          "Paragraph-level discourse",
+          "Reading simple texts without furigana"
+        ]
+      },
+      {
+        "stage": "upper_intermediate (B2)",
+        "focus": [
+          "Advanced keigo (honorifics)",
+          "Formal writing styles",
+          "Nuance and implication understanding",
+          "Reading newspapers and formal documents"
+        ]
+      }
+    ],
+    "teaching_strategies": [
+      "Use contrastive analysis explicitly (show English vs Japanese)",
+      "Practice with transformation drills (SVO → SOV)",
+      "Teach particles with visual diagrams",
+      "Use kinesthetic methods for prosody",
+      "Incorporate culture learning with language"
+    ],
+    "common_intervention_points": [
+      "Word order corrections (visual sentence mapping)",
+      "Article insertion drills",
+      "Subject pronoun awareness",
+      "Consonant cluster practice",
+      "Vowel distinction minimal pairs",
+      "Honorific level appropriateness"
+    ]
+  },
+  "error_prediction": {
+    "most_common_errors": [
+      "Missing or misused articles",
+      "Subject pronoun omission",
+      "Incorrect word order (verb not final)",
+      "th/s and r/l consonant confusion",
+      "Vowel quality errors (ship/sheep)",
+      "Inappropriate directness/indirectness",
+      "Missing do-support in questions",
+      "Tense confusion (present perfect vs past simple)"
+    ],
+    "persistent_errors": [
+      "Article usage (persists to advanced levels)",
+      "Subtle vowel quality distinctions",
+      "Natural prosody and intonation",
+      "Appropriate register selection"
+    ]
+  },
+  "resources": {
+    "recommended_materials": [
+      "Japanese particle dictionaries and visual guides",
+      "Minimal pair audio recordings for vowels",
+      "Writing practice workbooks for kana and kanji",
+      "Honorific level charts and examples",
+      "Contrastive grammar textbooks"
+    ],
+    "cultural_context": [
+      "Japanese hierarchy and social structure",
+      "Concept of 'wa' (harmony) in communication",
+      "High-context vs low-context communication",
+      "Group identity vs individualism"
+    ]
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "language_pair": {
+    "source": "EN",
+    "target": "CN",
+    "source_name": "English",
+    "target_name": "Chinese (Mandarin)"
+  },
+  "analysis_summary": {
+    "difficulty_level": "very_high",
+    "estimated_hours_to_b2": "2200",
+    "key_challenges": [
+      "Completely different writing system (logographic characters)",
+      "Tonal language (4 tones in Mandarin vs English intonation)",
+      "Topic-comment structure vs English subject-verb-object",
+      "No grammatical tense markers (time expressed differently)",
+      "Classifier system required for counting",
+      "No inflectional morphology (no verb conjugations, plural markers)",
+      "Character stroke order and writing system complexity"
+    ],
+    "advantages": [
+      "Simple grammar structure (no conjugations, gender, articles)",
+      "Word order relatively flexible (topic-comment)",
+      "Many loanwords from English in modern Chinese",
+      "Logical character composition (radicals)"
+    ]
+  },
+  "phonology": {
+    "consonants": {
+      "interference": "moderate",
+      "challenges": [
+        "Chinese lacks /θ/ (think) and /ð/ (this)",
+        "Chinese /r/ is retroflex, not English alveolar /r/",
+        "Chinese distinguishes aspirated/unaspirated stops (p/pʰ, t/tʰ) where English doesn't",
+        "No consonant clusters in Chinese (each consonant followed by vowel)",
+        "Final consonants limited to nasal sounds (-n, -ng)"
+      ],
+      "teaching_priority": "high",
+      "common_errors": [
+        "th/t and th/d substitution: 'tink' for 'think', 'dose' for 'those'",
+        "Syllable-final consonants get vowel epenthesis: 'goodu' for 'good'",
+        "Aspiration confusion: 'pie' vs 'buy' distinction",
+        "Rhotic accent: adding r after vowels ('idear' for 'idea')"
+      ]
+    },
+    "vowels": {
+      "interference": "high",
+      "challenges": [
+        "Chinese has fewer vowel qualities than English",
+        "English diphthongs don't exist in Chinese",
+        "No distinction between /i/ and /ɪ/, /u/ and /ʊ/",
+        "English /æ/ (bad) vs /ɛ/ (bed) often confused",
+        "Schwa /ə/ doesn't exist in Chinese"
+      ],
+      "teaching_priority": "critical",
+      "common_errors": [
+        "Ship/sheep confusion: 'sit' → 'seat'",
+        "Full/book confusion: 'pull' → 'pool'",
+        "Bad/bed confusion: 'sat' → 'set'",
+        "Diphthongs become monophthongs: 'no' → 'noh'",
+        "Schwa inserted: 'banana' → 'bənanə' → 'banānā'"
+      ]
+    },
+    "tones": {
+      "interference": "critical",
+      "challenges": [
+        "Mandarin has 4 tones (plus neutral) that change word meaning",
+        "English speakers not accustomed to pitch for lexical distinction",
+        "Tone sandhi (tone changes in context) complex",
+        "English intonation patterns can interfere with tone production"
+      ],
+      "examples": [
+        "mā (mother, high level) vs mǎ (horse, dipping)",
+        "má (hemp, rising) vs mà (scold, falling)",
+        "Same segment /ma/ with different meanings by tone only"
+      ],
+      "teaching_priority": "critical"
+    },
+    "prosody": {
+      "interference": "moderate",
+      "challenges": [
+        "Chinese is syllable-timed, English stress-timed",
+        "English stress patterns unpredictable",
+        "Chinese has sentence-final particles affecting prosody",
+        "Different intonation patterns for questions"
+      ],
+      "teaching_priority": "medium"
+    },
+    "recommendations": [
+      "Teach English vowels with extensive minimal pair practice",
+      "Use spectrogram apps for visual feedback on pronunciation",
+      "Teach schwa early as 'lazy vowel'",
+      "Practice final consonants with ending drills",
+      "Use kinesthetic methods for stress patterns (tapping, clapping)"
+    ]
+  },
+  "grammar": {
+    "word_order": {
+      "interference": "moderate",
+      "description": "English SVO vs Chinese Topic-Comment (flexible)",
+      "examples": [
+        {
+          "english": "I eat rice.",
+          "chinese": "Wǒ chǐ fàn.",
+          "literal": "I eat rice.",
+          "note": "Basic SVO matches"
+        },
+        {
+          "english": "This book, I already read.",
+          "chinese": "Zhè běn shū, wǒ yǐjīng dú le.",
+          "literal": "This book, I already read.",
+          "note": "Topic-comment structure"
+        },
+        {
+          "english": "Tomorrow I go to Beijing.",
+          "chinese": "Míngtiān wǒ qù Běijīng.",
+          "literal": "Tomorrow I go Beijing.",
+          "note": "Time expressions come first"
+        }
+      ],
+      "teaching_priority": "medium"
+    },
+    "articles": {
+      "interference": "negative",
+      "challenges": [
+        "Chinese has no articles (a/an/the)",
+        "Speakers consistently omit articles in English",
+        "Concept of definiteness unfamiliar"
+      ],
+      "common_errors": [
+        "*I bought book.",
+        "*Please pass me salt.",
+        "*I like the dogs." (generic with the)"
+      ],
+      "teaching_priority": "high",
+      "recommendations": [
+        "Teach article decision trees",
+        "Use color-coding for article patterns",
+        "Practice with noun phrase scaffolding",
+        "Contrast countable vs uncountable nouns explicitly"
+      ]
+    },
+    "plurals": {
+      "interference": "negative",
+      "challenges": [
+        "Chinese uses classifiers (measure words) instead of plural markers",
+        "Number often implied by context, not morphology",
+        "English -s plural marker consistently omitted"
+      ],
+      "examples": [
+        "English: three books",
+        "Chinese: sān běn shū (three + classifier + book)",
+        "English: people (plural)",
+        "Chinese: rén (singular form used, context shows plurality)"
+      ],
+      "common_errors": [
+        "*Three student came to class.",
+        "*I bought two book.",
+        "*Many people is here."
+      ],
+      "teaching_priority": "high"
+    },
+    "tense_and_aspect": {
+      "interference": "moderate",
+      "challenges": [
+        "Chinese has no grammatical tense (uses time words or aspect markers)",
+        "English complex tense system unfamiliar",
+        "Perfect aspects especially problematic"
+      ],
+      "examples": [
+        "Chinese: Wǒ zuótiān qù Běijīng (I yesterday go Beijing - past by context)",
+        "English: I went to Beijing yesterday.",
+        "Chinese: Wǒ chī le (I eat + completed aspect)",
+        "English: I have eaten / I ate (context determines)"
+      ],
+      "common_errors": [
+        "*I go to Beijing yesterday.",
+        "*I am in China since 2020.",
+        "*I have seen him yesterday.",
+        "*She can swim since she was five."
+      ],
+      "teaching_priority": "high",
+      "recommendations": [
+        "Teach English time with timelines",
+        "Practice tense transformation drills",
+        "Use time markers (yesterday, ago, since, for)",
+        "Contrast Chinese aspect particles (le, guo, zhe) with English tenses"
+      ]
+    },
+    "questions": {
+      "interference": "negative",
+      "challenges": [
+        "Chinese uses particle 'ma' for yes/no questions (no word order change)",
+        "English requires auxiliary inversion (do-support)",
+        "Wh-questions in Chinese keep word order"
+      ],
+      "examples": [
+        {
+          "english": "Do you like tea?",
+          "chinese": "Nǐ xǐhuān chá ma?",
+          "literal": "You like tea question?",
+          "challenge": "No do-support"
+        },
+        {
+          "english": "What did you eat?",
+          "chinese": "Nǐ chī le shénme?",
+          "literal": "You ate what?",
+          "challenge": "Wh-word doesn't move"
+        },
+        {
+          "english": "Where are you going?",
+          "chinese": "Nǐ qù nǎlǐ?",
+          "literal": "You go where?",
+          "challenge": "No inversion"
+        }
+      ],
+      "teaching_priority": "high"
+    },
+    "recommendations": [
+      "Teach question formation with transformation drills",
+      "Use color-coded sentence parts for inversion",
+      "Practice wh- movement visually",
+      "Teach do-support as empty auxiliary"
+    ]
+  },
+  "vocabulary": {
+    "cognates": {
+      "true_friends": [
+        "coffee → kāfēi (咖啡)",
+        "chocolate → qiǎokèlì (巧克力)",
+        "sofa → shāfā (沙发)"
+      ],
+      "false_friends": [],
+      "teaching_notes": "Many English loanwords adapted to Chinese phonology and writing"
+    },
+    "word_formation": {
+      "interference": "high",
+      "challenges": [
+        "Chinese characters are morphemic (logographic)",
+        "English uses prefix-suffix derivation",
+        "Chinese compounding differs from English"
+      ],
+      "examples": [
+        "Chinese: diànnǎo (electric-brain) = computer",
+        "Chinese: shǒujī (hand-machine) = mobile phone",
+        "English compounds: toothpaste, sun glasses (no Chinese equivalents)"
+      ]
+    },
+    "classifiers": {
+      "interference": "critical",
+      "challenges": [
+        "Chinese requires measure words between number and noun",
+        "Different classifiers for different noun categories",
+        "No equivalent in English"
+      ],
+      "examples": [
+        "yī běn shū (one + book_classifier + book)",
+        "sān zhāng zhǐ (three + flat_classifier + paper)",
+        "liǎng gè rén (two + general_classifier + person)"
+      ],
+      "teaching_priority": "critical"
+    }
+  },
+  "pragmatics": {
+    "politeness": {
+      "interference": "moderate",
+      "challenges": [
+        "Chinese politeness more situational than linguistic",
+        "Honorifics exist but less complex than Japanese",
+        "Directness levels differ between cultures",
+        "Face-saving strategies differ"
+      ],
+      "teaching_priority": "medium"
+    },
+    "requesting": {
+      "interference": "moderate",
+      "challenges": [
+        "Chinese requests are indirect but formulaic",
+        "English modal verbs system complex",
+        "Different backchanneling conventions"
+      ],
+      "examples": [
+        "Chinese: 'Néng bāngmang ma?' (Can help?)",
+        "English: 'Could you help me?' (more elaborated)"
+      ],
+      "teaching_priority": "medium"
+    }
+  },
+  "writing_system": {
+    "challenges": [
+      "Logographic characters (not alphabetic)",
+      "2000+ characters needed for basic literacy",
+      "Character stroke order important",
+      "Simplified vs Traditional characters",
+      "Pinyin romanization for pronunciation learning"
+    ],
+    "teaching_priority": "critical",
+    "recommendations": [
+      "Teach through Pinyin for pronunciation first",
+      "Learn most common characters gradually (frequency-based)",
+      "Teach radical components for character recognition",
+      "Use character mnemonics and stories",
+      "Practice stroke order with writing apps"
+    ]
+  },
+  "pedagogical_recommendations": {
+    "sequence": [
+      {
+        "stage": "beginner (A1)",
+        "focus": [
+          "Master Pinyin and tones early",
+          "Learn basic character structure and stroke order",
+          "Practice simple sentence patterns (SVO alignment)",
+          "Learn essential measure words (ge, běn, zhāng)"
+        ]
+      },
+      {
+        "stage": "elementary (A2)",
+        "focus": [
+          "Build character recognition (300-500 common)",
+          "Practice aspect markers (le, guo, zhe)",
+          "Handle basic transactions and conversations",
+          "Read simple texts with Pinyin support"
+        ]
+      },
+      {
+        "stage": "intermediate (B1)",
+        "focus": [
+          "Expand character vocabulary to 1000+",
+          "Complex sentences with complements",
+          "Paragraph-level discourse",
+          "Read simplified texts without Pinyin"
+        ]
+      },
+      {
+        "stage": "upper_intermediate (B2)",
+        "focus": [
+          "Advanced vocabulary and idioms (chengyu)",
+          "Formal writing styles",
+          "Cultural references in language",
+          "Read newspapers and formal documents"
+        ]
+      }
+    ],
+    "teaching_strategies": [
+      "Use Pinyin extensively for pronunciation learning",
+      "Teach characters with radical decomposition",
+      "Practice tones with tone drills and pair work",
+      "Use visual methods for stroke order",
+      "Incorporate cultural learning with character study"
+    ],
+    "common_intervention_points": [
+      "Tone production and discrimination",
+      "Article usage (consistent omission)",
+      "Plural marking (requires attention)",
+      "Tense and aspect (time vs tense)",
+      "Question formation (do-support)",
+      "Consonant clusters (practice needed)"
+    ]
+  },
+  "error_prediction": {
+    "most_common_errors": [
+      "Missing or misused articles",
+      "Omission of plural -s markers",
+      "Tense confusion (using present for past)",
+      "Incorrect question formation (missing do)",
+      "Final consonants + vowel epenthesis",
+      "Vowel quality errors (minimal pairs)",
+      "Tone confusion affecting word meaning",
+      "Word order in embedded questions"
+    ],
+    "persistent_errors": [
+      "Article usage (persists to advanced levels)",
+      "Subtle vowel distinctions",
+      "Natural prosody and intonation",
+      "Appropriate tense selection",
+      "Consonant clusters in connected speech"
+    ]
+  },
+  "resources": {
+    "recommended_materials": [
+      "Pinyin charts with audio recordings",
+      "Tone practice drills and minimal pairs",
+      "Character flashcards with radical breakdown",
+      "Measure word charts and examples",
+      "Writing practice apps with stroke order",
+      "Character frequency lists for learning priority"
+    ],
+    "cultural_context": [
+      "Chinese concept of face (mianzi)",
+      "Hierarchy and social structure",
+      "Collectivism vs individualism",
+      "Indirect communication patterns",
+      "Relationship-based social interactions"
+    ]
+  }
+}

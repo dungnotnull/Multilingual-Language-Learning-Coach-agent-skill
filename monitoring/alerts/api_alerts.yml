@@ -1,0 +1,185 @@
+# API Alert Rules
+# Alerts for application health and performance
+
+groups:
+  - name: api_health
+    interval: 30s
+    rules:
+      # API is down
+      - alert: APIDown
+        expr: up{job="langtutor-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: api
+        annotations:
+          summary: "API is down"
+          description: "API instance {{ $labels.instance }} has been down for more than 1 minute."
+
+      # High error rate
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{job="langtutor-api",status=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total{job="langtutor-api"}[5m]))
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          component: api
+        annotations:
+          summary: "High error rate detected"
+          description: "API error rate is {{ $value | humanizePercentage }} for the last 5 minutes."
+
+      # High latency
+      - alert: HighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{job="langtutor-api"}[5m])) by (le)
+          ) > 1
+        for: 10m
+        labels:
+          severity: warning
+          component: api
+        annotations:
+          summary: "High request latency"
+          description: "P95 latency is {{ $value }}s for the last 10 minutes."
+
+      # High memory usage
+      - alert: HighMemoryUsage
+        expr: |
+          (
+            process_resident_memory_bytes{job="langtutor-api"}
+            /
+            node_memory_MemTotal_bytes
+          ) > 0.8
+        for: 15m
+        labels:
+          severity: warning
+          component: api
+        annotations:
+          summary: "High memory usage"
+          description: "API using {{ $value | humanizePercentage }} of available memory."
+
+      # Database connection pool exhausted
+      - alert: DatabasePoolExhausted
+        expr: |
+          (
+            sum(db_pool_active_connections{job="langtutor-api"})
+            /
+            sum(db_pool_max_connections{job="langtutor-api"})
+          ) > 0.9
+        for: 5m
+        labels:
+          severity: critical
+          component: database
+        annotations:
+          summary: "Database connection pool nearly exhausted"
+          description: "{{ $value | humanizePercentage }} of database connections in use."
+
+  - name: srs_monitoring
+    interval: 1m
+    rules:
+      # SRS queue backlog
+      - alert: SRSQueueBacklog
+        expr: srs_items_pending{job="langtutor-api"} > 10000
+        for: 30m
+        labels:
+          severity: warning
+          component: srs
+        annotations:
+          summary: "SRS queue backlog growing"
+          description: "{{ $value }} items pending processing."
+
+      # SRS processing lag
+      - alert: SRSProcessingLag
+        expr: srs_processing_lag_seconds{job="langtutor-api"} > 300
+        for: 15m
+        labels:
+          severity: warning
+          component: srs
+        annotations:
+          summary: "SRS processing lag detected"
+          description: "Processing lag is {{ $value }}s."
+
+  - name: learner_activity
+    interval: 5m
+    rules:
+      # Low active learners (service degradation)
+      - alert: LowActiveLearners
+        expr: |
+          (
+            sum(active_learners{job="langtutor-api"})
+            /
+            sum(total_learners{job="langtutor-api"})
+          ) < 0.01
+        for: 1h
+        labels:
+          severity: warning
+          component: engagement
+        annotations:
+          summary: "Unusually low learner activity"
+          description: "Only {{ $value | humanizePercentage }} of learners active in the last hour."
+
+      # Session completion rate drop
+      - alert: LowSessionCompletion
+        expr: |
+          (
+            sum(rate(sessions_completed_total{job="langtutor-api"}[1h]))
+            /
+            sum(rate(sessions_started_total{job="langtutor-api"}[1h]))
+          ) < 0.7
+        for: 1h
+        labels:
+          severity: warning
+          component: engagement
+        annotations:
+          summary: "Low session completion rate"
+          description: "Session completion rate is {{ $value | humanizePercentage }}."
+
+  - name: infrastructure
+    interval: 1m
+    rules:
+      # High CPU usage
+      - alert: HighCPUUsage
+        expr: |
+          (
+            sum(rate(process_cpu_seconds_total{job="langtutor-api"}[5m]))
+            by (instance)
+            * 100
+          ) > 80
+        for: 15m
+        labels:
+          severity: warning
+          component: infrastructure
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value }}% on {{ $labels.instance }}."
+
+      # Disk space low
+      - alert: DiskSpaceLow
+        expr: |
+          (
+            (node_filesystem_avail_bytes{mountpoint="/"}
+            /
+            node_filesystem_size_bytes{mountpoint="/"})
+          ) < 0.2
+        for: 30m
+        labels:
+          severity: warning
+          component: infrastructure
+        annotations:
+          summary: "Low disk space"
+          description: "Only {{ $value | humanizePercentage }} disk space available."
+
+      # Database replication lag
+      - alert: DatabaseReplicationLag
+        expr: pg_replication_lag_seconds > 30
+        for: 5m
+        labels:
+          severity: critical
+          component: database
+        annotations:
+          summary: "Database replication lag"
+          description: "Replication lag is {{ $value }}s."

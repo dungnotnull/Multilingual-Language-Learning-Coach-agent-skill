@@ -1,0 +1,90 @@
+{
+  "lesson_types": {
+    "integrated": "Integrated Skills Lesson",
+    "vocabulary": "Vocabulary Building",
+    "grammar": "Grammar Focus",
+    "pronunciation": "Pronunciation Practice",
+    "role_play": "Interactive Role-Play",
+    "writing": "Writing Skills",
+    "listening": "Listening Comprehension"
+  },
+  "lesson_structure": {
+    "warm_up": "Warm Up",
+    "presentation": "Presentation",
+    "practice": "Guided Practice",
+    "production": "Free Practice",
+    "review": "Review & Consolidation"
+  },
+  "activities": {
+    "vocabulary_flashcards": "Vocabulary Flashcards",
+    "grammar_drill": "Grammar Pattern Practice",
+    "listening_exercise": "Listen and Respond",
+    "reading_passage": "Reading Comprehension",
+    "conversation": "Conversation Practice",
+    "pronunciation_drill": "Sound and Intonation",
+    "writing_task": "Writing Exercise",
+    "role_play": "Role-Play Scenario"
+  },
+  "feedback": {
+    "excellent": "Excellent work! You've mastered this.",
+    "good": "Good job! Keep practicing to reinforce.",
+    "fair": "Not bad! Review this area for improvement.",
+    "needs_work": "Let's work on this together. Try the tutorial.",
+    "try_again": "Give it another shot. You're making progress!",
+    "hint_available": "Need a hint? Tap here.",
+    "show_answer": "Show answer",
+    "continue_practice": "Continue practicing similar items"
+  },
+  "scheduling": {
+    "new_items": "New Items",
+    "review_items": "Items for Review",
+    "learning_queue": "Your Learning Queue",
+    "upcoming_reviews": "Upcoming Reviews",
+    "review_schedule": "Review Schedule",
+    "due_today": "{{count}} items due today",
+    "due_tomorrow": "{{count}} items due tomorrow",
+    "overdue": "{{count}} items overdue"
+  },
+  "comprehensible_input": {
+    "i_plus_one": "This lesson contains about 5-10% new vocabulary (i+1 level)",
+    "adjustment": "This content seems {{difficulty}}. Would you like to try something {{alternative}}?",
+    "too_easy": "too easy",
+    "too_hard": "too challenging",
+    "just_right": "just right",
+    "easier": "easier",
+    "harder": "harder"
+  },
+  "communicative_approach": {
+    "interaction_focus": "Focus on meaningful communication",
+    "task_based": "Complete this task using your target language",
+    "information_gap": "Information Gap Activity: Your partner has different information",
+    "role_play_prompt": "Role-Play: Imagine you are in this situation",
+    "negotiation_meaning": "Work together to understand and be understood"
+  },
+  "affective_filter": {
+    "encouragement": "You're doing great! Mistakes are part of learning.",
+    "anxiety_check": "Feeling anxious? Let's try a simpler activity.",
+    "confidence_boost": "Look how much you've improved since you started!",
+    "stress_free": "This is a practice environment. No pressure, just learning.",
+    "progress_reminder": "Every attempt, successful or not, is strengthening your skills."
+  },
+  "interaction_hypothesis": {
+    "negotiation_needed": "Try rephrasing or asking for clarification",
+    "comprehension_check": "Check your understanding: summarize what you heard",
+    "clarification_request": "Ask: 'Could you explain that differently?'",
+    "confirmation_check": "Confirm: 'So you mean...'",
+    "modification": "Modify your speech to help your partner understand"
+  },
+  "noticing_hypothesis": {
+    "attention_alert": "Pay attention to this pattern",
+    "form_noticing": "Notice how the verb form changes",
+    "gap_notice": "Compare your version with the correct form. What's different?",
+    "awareness_check": "What pattern do you notice in these examples?"
+  },
+  "output_hypothesis": {
+    "production_task": "Try expressing this yourself",
+    "writing_practice": "Writing helps you notice gaps in your knowledge",
+    "speaking_task": "Speaking practice forces you to process language deeply",
+    "explain_concept": "Try to explain this concept in your own words"
+  }
+}

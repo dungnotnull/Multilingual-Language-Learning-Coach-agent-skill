@@ -1,0 +1,129 @@
+{
+  "app_name": "多言語ランゲージチューター",
+  "supported_languages": {
+    "EN": "英語",
+    "JP": "日本語",
+    "CN": "中国語（普通話）",
+    "KR": "韓国語",
+    "VN": "ベトナム語",
+    "RU": "ロシア語",
+    "FR": "フランス語",
+    "TH": "タイ語"
+  },
+  "navigation": {
+    "home": "ホーム",
+    "lessons": "レッスン",
+    "practice": "練習",
+    "assessments": "テスト",
+    "progress": "進捗",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "logout": "ログアウト"
+  },
+  "buttons": {
+    "start": "スタート",
+    "continue": "続ける",
+    "submit": "送信",
+    "skip": "スキップ",
+    "next": "次へ",
+    "previous": "前へ",
+    "retry": "再試行",
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "delete": "削除",
+    "edit": "編集",
+    "back": "戻る"
+  },
+  "forms": {
+    "username": "ユーザー名",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "confirm_password": "パスワード確認",
+    "native_language": "母語",
+    "target_language": "学習言語",
+    "current_level": "現在のレベル",
+    "learning_goals": "学習目標",
+    "weekly_time": "週間学習時間（分）",
+    "learning_style": "学習スタイル",
+    "username_required": "ユーザー名は必須です",
+    "email_required": "メールアドレスは必須です",
+    "password_required": "パスワードは必須です",
+    "password_min_length": "パスワードは8文字以上である必要があります",
+    "passwords_dont_match": "パスワードが一致しません"
+  },
+  "levels": {
+    "A1": "初級 - 日常生活の基本的な表現を理解し、使用できる",
+    "A2": " elementary - 身近な事柄についての単純なやり取りができる",
+    "B1": "中級 - 旅行中の状況に対処でき、経験を説明できる",
+    "B2": "中上級 - 複雑な文章を理解し、ネイティブスピーカーと流暢にやり取りできる",
+    "C1": "上級 - 思考を流暢かつ自発的に表現できる",
+    "C2": "最上級 - 事実上すべてを理解し、正確に表現できる"
+  },
+  "skills": {
+    "listening": "聞き取り",
+    "reading": "読解",
+    "speaking": "会話",
+    "writing": "ライティング",
+    "grammar": "文法",
+    "vocabulary": "語彙",
+    "pronunciation": "発音"
+  },
+  "learning_styles": {
+    "visual": "視覚 - 画像、図、テキストで最もよく学ぶ",
+    "auditory": "聴覚 - 聴くことと話すことで最もよく学ぶ",
+    "kinesthetic": "体験 - 実践的な活動で最もよく学ぶ",
+    "mixed": "複合 - 様々な学習方法を使用する"
+  },
+  "time_commitments": {
+    "30": "ライト - 30分/日（週3.5時間）",
+    "90": "モデレート - 90分/日（週10.5時間）",
+    "180": "インテンシブ - 180分/日（週21時間）",
+    "300": "イマージョン - 300分/日（週35時間）"
+  },
+  "session_types": {
+    "diagnostic": "診断評価",
+    "lesson": "インタラクティブレッスン",
+    "practice": "練習セッション",
+    "role_play": "ロールプレイシナリオ",
+    "srs_review": "間隔反復レビュー"
+  },
+  "messages": {
+    "welcome": "多言語ランゲージチューターへようこそ！",
+    "select_language": "学習する言語を選択してください：",
+    "assess_level": "学習体験をパーソナライズするために、現在のレベルを評価しましょう。",
+    "ready_to_start": "開始準備完了！下のボタンをクリックして最初のレッスンを始めましょう。",
+    "lesson_complete": "レッスン完了！よくできました！",
+    "session_complete": "セッション完了！進捗状況：",
+    "item_correct": "正解！",
+    "item_incorrect": "正解ではありません。正解は：",
+    "try_again": "もう一度試してください。できます！",
+    "break_reminder": "しばらく学習しました。少し休憩しませんか？",
+    "daily_goal_complete": "今日の学習目標達成！今日も素晴らしい仕事です。",
+    "streak_achievement": "{{count}}日連続！その調子で続けましょう！",
+    "level_up": "おめでとうございます！{{level}}レベルに到達しました！",
+    "new_unlocked": "新しいコンテンツが解放されました！"
+  },
+  "errors": {
+    "generic": "エラーが発生しました。もう一度お試しください。",
+    "network": "ネットワークエラー。接続を確認してください。",
+    "auth_required": "続行するにはログインしてください。",
+    "insufficient_permissions": "アクセス権限がありません。",
+    "not_found": "要求されたリソースが見つかりませんでした。",
+    "rate_limit": "リクエストが多すぎます。しばらくお待ちください。",
+    "session_expired": "セッションの有効期限が切れました。再度ログインしてください。",
+    "invalid_input": "無効な入力です。確認して再試行してください。"
+  },
+  "loading": {
+    "default": "読み込み中...",
+    "lessons": "レッスンを読み込み中...",
+    "assessment": "テストを準備中...",
+    "profile": "プロフィールを読み込み中...",
+    "saving": "保存中..."
+  },
+  "empty_states": {
+    "no_lessons": "まだレッスンがありません。後でもう一度確認してください！",
+    "no_progress": "学習を開始してここで進捗を追跡しましょう。",
+    "no_recommendations": "パーソナライズされた推奨事項を取得するには、さらに活動を完了してください。"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "app_name": "Gia Đa Ngôn Ngữ",
+  "supported_languages": {
+    "EN": "Tiếng Anh",
+    "JP": "Tiếng Nhật",
+    "CN": "Tiếng Trung (Quan Thoại)",
+    "KR": "Tiếng Hàn",
+    "VN": "Tiếng Việt",
+    "RU": "Tiếng Nga",
+    "FR": "Tiếng Pháp",
+    "TH": "Tiếng Thái"
+  },
+  "navigation": {
+    "home": "Trang Chủ",
+    "lessons": "Bài Học",
+    "practice": "Luyện Tập",
+    "assessments": "Đánh Giá",
+    "progress": "Tiến Độ",
+    "profile": "Hồ Sơ",
+    "settings": "Cài Đặt",
+    "logout": "Đăng Xuất"
+  },
+  "buttons": {
+    "start": "Bắt Đầu",
+    "continue": "Tiếp Tục",
+    "submit": "Gửi",
+    "skip": "Bỏ Qua",
+    "next": "Tiếp Theo",
+    "previous": "Trước",
+    "retry": "Thử Lại",
+    "confirm": "Xác Nhận",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "delete": "Xóa",
+    "edit": "Chỉnh Sửa",
+    "back": "Quay Lại"
+  },
+  "forms": {
+    "username": "Tên Đăng Nhập",
+    "email": "Địa Chỉ Email",
+    "password": "Mật Khẩu",
+    "confirm_password": "Xác Nhận Mật Khẩu",
+    "native_language": "Tiếng Mẹ Đẻ",
+    "target_language": "Ngôn Ngữ Mục Tiêu",
+    "current_level": "Trình Độ Hiện Tại",
+    "learning_goals": "Mục Tiêu Học Tập",
+    "weekly_time": "Thời Gian Học Hàng Tuần (phút)",
+    "learning_style": "Phong Cách Học Tập",
+    "username_required": "Tên đăng nhập là bắt buộc",
+    "email_required": "Địa chỉ email là bắt buộc",
+    "password_required": "Mật khẩu là bắt buộc",
+    "password_min_length": "Mật khẩu phải có ít nhất 8 ký tự",
+    "passwords_dont_match": "Mật khẩu không khớp"
+  },
+  "levels": {
+    "A1": "Sơ Cấp - Có thể hiểu và sử dụng các biểu thức hàng ngày và các cụm từ cơ bản",
+    "A2": "Trình Độ Cơ Bản - Có thể giao tiếp trong các nhiệm vụ đơn giản, thường kỳ về các chủ đề quen thuộc",
+    "B1": "Trung Cấp - Có thể xử lý hầu hết các tình huống khi đi du lịch và mô tả trải nghiệm",
+    "B2": "Trung Cấp Cao - Có thể hiểu các văn bản phức tạp và tương tác trôi chảy với người bản xứ",
+    "C1": "Cao Cấp - Có thể diễn đạt ý tưởng một cách trôi chảy và tự nhiên",
+    "C2": "Thành Thạo - Có thể hiểu hầu hết mọi thứ và diễn đạt bản thân một cách chính xác"
+  },
+  "skills": {
+    "listening": "Nghe",
+    "reading": "Đọc",
+    "speaking": "Nói",
+    "writing": "Viết",
+    "grammar": "Ngữ Pháp",
+    "vocabulary": "Từ Vựng",
+    "pronunciation": "Phát Âm"
+  },
+  "learning_styles": {
+    "visual": "Học Bằng Thị Giác - Học tốt nhất qua hình ảnh, sơ đồ và văn bản",
+    "auditory": "Học Bằng Thính Giác - Học tốt nhất qua việc nghe và nói",
+    "kinesthetic": "Học Bằng Vận Động - Học tốt nhất qua các hoạt động thực hành",
+    "mixed": "Hỗn Hợp - Sử dụng nhiều phương pháp học tập khác nhau"
+  },
+  "time_commitments": {
+    "30": "Nhẹ - 30 phút/ngày (3.5 giờ/tuần)",
+    "90": "Vừa Phải - 90 phút/ngày (10.5 giờ/tuần)",
+    "180": "Chuyên Tâm - 180 phút/ngày (21 giờ/tuần)",
+    "300": "Đắm Mình - 300 phút/ngày (35 giờ/tuần)"
+  },
+  "session_types": {
+    "diagnostic": "Đánh Giá Chẩn Đoán",
+    "lesson": "Bài Học Tương Tác",
+    "practice": "Phiên Luyện Tập",
+    "role_play": "Kịch Bản Đóng Vai",
+    "srs_review": "Ôn Tạp Lặp Lại"
+  },
+  "messages": {
+    "welcome": "Chào mừng đến với Gia Đa Ngôn Ngữ!",
+    "select_language": "Chọn ngôn ngữ bạn muốn học:",
+    "assess_level": "Hãy đánh giá trình độ hiện tại của bạn để cá nhân hóa trải nghiệm học tập.",
+    "ready_to_start": "Bạn đã sẵn sàng bắt đầu! Nhấp vào nút bên dưới để bắt đầu bài học đầu tiên.",
+    "lesson_complete": "Hoàn Thành Bài Học! Làm tốt lắm!",
+    "session_complete": "Hoàn Thành Phiên! Tiến độ của bạn:",
+    "item_correct": "Chính Xác!",
+    "item_incorrect": "Chưa chính xác. Câu trả lời đúng là:",
+    "try_again": "Thử lại đi. Bạn làm được!",
+    "break_reminder": "Bạn đã học một lúc rồi. Có muốn nghỉ ngơi một chút không?",
+    "daily_goal_complete": "Đạt mục tiêu học tập hàng ngày! Làm tuyệt vời hôm nay.",
+    "streak_achievement": "{{count}} ngày liên tiếp! Tiếp tục nhé!",
+    "level_up": "Chúc mừng! Bạn đã đạt trình độ {{level}}!",
+    "new_unlocked": "Đã mở khóa nội dung mới!"
+  },
+  "errors": {
+    "generic": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+    "network": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",
+    "auth_required": "Vui lòng đăng nhập để tiếp tục.",
+    "insufficient_permissions": "Bạn không có quyền truy cập nội dung này.",
+    "not_found": "Không tìm thấy tài nguyên được yêu cầu.",
+    "rate_limit": "Quá nhiều yêu cầu. Vui lòng đợi một chút.",
+    "session_expired": "Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại.",
+    "invalid_input": "Đầu vào không hợp lệ. Vui lòng kiểm tra và thử lại."
+  },
+  "loading": {
+    "default": "Đang tải...",
+    "lessons": "Đang tải bài học...",
+    "assessment": "Đang chuẩn bị đánh giá...",
+    "profile": "Đang tải hồ sơ...",
+    "saving": "Đang lưu..."
+  },
+  "empty_states": {
+    "no_lessons": "Chưa có bài học nào. Vui lòng kiểm tra lại sau!",
+    "no_progress": "Bắt đầu học để theo dõi tiến độ của bạn tại đây.",
+    "no_recommendations": "Hoàn thành thêm hoạt động để nhận được đề xuất cá nhân hóa."
+  }
+}

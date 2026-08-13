@@ -1,0 +1,163 @@
+{
+  "authentication": {
+    "invalid_credentials": {
+      "title": "Invalid username or password",
+      "message": "Please check your credentials and try again.",
+      "action": "Reset password"
+    },
+    "token_expired": {
+      "title": "Your session has expired",
+      "message": "Please log in again to continue.",
+      "action": "Log in again"
+    },
+    "access_denied": {
+      "title": "Access Denied",
+      "message": "You don't have permission to access this resource.",
+      "action": "Contact support if you believe this is an error"
+    },
+    "account_locked": {
+      "title": "Account Locked",
+      "message": "Too many failed login attempts. Please wait 15 minutes or reset your password.",
+      "action": "Reset password"
+    }
+  },
+  "validation": {
+    "required_field": {
+      "title": "Required Field Missing",
+      "message": "Please fill in the {{field_name}} field.",
+      "action": "Complete the form"
+    },
+    "invalid_format": {
+      "title": "Invalid Format",
+      "message": "The {{field_name}} format is invalid.",
+      "action": "Check your input"
+    },
+    "password_weak": {
+      "title": "Weak Password",
+      "message": "Your password should include uppercase, lowercase, numbers, and special characters.",
+      "action": "Choose a stronger password"
+    },
+    "email_exists": {
+      "title": "Email Already Registered",
+      "message": "An account with this email already exists.",
+      "action": "Log in or use a different email"
+    },
+    "username_taken": {
+      "title": "Username Taken",
+      "message": "This username is already in use.",
+      "action": "Choose a different username"
+    }
+  },
+  "network": {
+    "connection_error": {
+      "title": "Connection Error",
+      "message": "Unable to reach the server. Please check your internet connection.",
+      "action": "Check connection and retry"
+    },
+    "timeout": {
+      "title": "Request Timeout",
+      "message": "The request took too long to complete.",
+      "action": "Try again"
+    },
+    "server_error": {
+      "title": "Server Error",
+      "message": "Something went wrong on our end. Please try again.",
+      "action": "Refresh the page"
+    },
+    "rate_limit": {
+      "title": "Too Many Requests",
+      "message": "You've made too many requests. Please wait {{seconds}} seconds.",
+      "action": "Wait and retry"
+    }
+  },
+  "content": {
+    "not_found": {
+      "title": "Content Not Found",
+      "message": "The requested content could not be found.",
+      "action": "Browse available content"
+    },
+    "lesson_locked": {
+      "title": "Lesson Locked",
+      "message": "Complete previous lessons to unlock this content.",
+      "action": "Continue learning"
+    },
+    "assessment_unavailable": {
+      "title": "Assessment Unavailable",
+      "message": "This assessment is currently unavailable.",
+      "action": "Check back later"
+    },
+    "no_recommendations": {
+      "title": "No Recommendations",
+      "message": "Complete more activities to get personalized recommendations.",
+      "action": "Explore lessons"
+    }
+  },
+  "session": {
+    "save_failed": {
+      "title": "Unable to Save Progress",
+      "message": "Your progress could not be saved. Please check your connection.",
+      "action": "Retry saving"
+    },
+    "load_failed": {
+      "title": "Unable to Load Session",
+      "message": "Your previous session could not be loaded.",
+      "action": "Start a new session"
+    },
+    "incomplete": {
+      "title": "Incomplete Session",
+      "message": "You have an incomplete session. Would you like to continue?",
+      "action": "Continue or start fresh"
+    }
+  },
+  "srs": {
+    "calculation_error": {
+      "title": "Scheduling Error",
+      "message": "Unable to calculate your next review date.",
+      "action": "Try again or contact support"
+    },
+    "no_items_due": {
+      "title": "No Items Due",
+      "message": "You have no items scheduled for review right now.",
+      "action": "Learn new items or check back later"
+    },
+    "deck_full": {
+      "title": "Daily Limit Reached",
+      "message": "You've reached your daily limit for new items.",
+      "action": "Continue tomorrow"
+    }
+  },
+  "assessment": {
+    "submission_failed": {
+      "title": "Submission Failed",
+      "message": "Your assessment could not be submitted.",
+      "action": "Retry submission"
+    },
+    "scoring_error": {
+      "title": "Scoring Error",
+      "message": "Unable to score your assessment.",
+      "action": "Retake or contact support"
+    },
+    "level_mismatch": {
+      "title": "Level Mismatch",
+      "message": "This assessment doesn't match your current level.",
+      "action": "Take appropriate level assessment"
+    }
+  },
+  "progress": {
+    "tracking_failed": {
+      "title": "Tracking Error",
+      "message": "Unable to update your progress.",
+      "action": "Continue without tracking or retry"
+    },
+    "metrics_unavailable": {
+      "title": "Metrics Unavailable",
+      "message": "Progress metrics are temporarily unavailable.",
+      "action": "Check back later"
+    },
+    "history_unavailable": {
+      "title": "History Unavailable",
+      "message": "Unable to load your learning history.",
+      "action": "Refresh the page"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "description": "LLM parameters for different task types in Multilingual Language Tutor",
+  "default_parameters": {
+    "model": "claude-3-5-sonnet-20241022",
+    "temperature": 0.7,
+    "max_tokens": 4096,
+    "top_p": 0.95,
+    "top_k": 40
+  },
+  "task_specific_parameters": {
+    "cefr_diagnostic": {
+      "model": "claude-3-5-sonnet-20241022",
+      "temperature": 0.5,
+      "max_tokens": 2048,
+      "top_p": 0.9,
+      "reasoning_effort": "low"
+    },
+    "lesson_generation": {
+      "model": "claude-3-5-sonnet-20241022",
+      "temperature": 0.8,
+      "max_tokens": 4096,
+      "top_p": 0.95,
+      "reasoning_effort": "medium"
+    },
+    "srs_scheduling": {
+      "model": "claude-3-haiku-20241022",
+      "temperature": 0.3,
+      "max_tokens": 1024,
+      "top_p": 0.8,
+      "reasoning_effort": "low"
+    },
+    "pronunciation_coaching": {
+      "model": "claude-3-5-sonnet-20241022",
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "top_p": 0.9,
+      "reasoning_effort": "low"
+    },
+    "role_play": {
+      "model": "claude-3-5-sonnet-20241022",
+      "temperature": 0.9,
+      "max_tokens": 3072,
+      "top_p": 0.95,
+      "reasoning_effort": "medium"
+    },
+    "error_correction": {
+      "model": "claude-3-5-sonnet-20241022",
+      "temperature": 0.5,
+      "max_tokens": 2048,
+      "top_p": 0.9,
+      "reasoning_effort": "low"
+    },
+    "progress_analysis": {
+      "model": "claude-3-5-sonnet-20241022",
+      "temperature": 0.4,
+      "max_tokens": 2048,
+      "top_p": 0.85,
+      "reasoning_effort": "medium"
+    }
+  },
+  "cost_optimization": {
+    "use_cache": true,
+    "cache_breakpoints": [
+      "cefr_diagnostic_complete",
+      "lesson_generated",
+      "srs_updated"
+    ],
+    "batch_operations": [
+      "srs_review_batch",
+      "error_analysis_batch"
+    ]
+  },
+  "quality_control": {
+    "min_confidence_threshold": 0.7,
+    "max_retries": 3,
+    "fallback_models": {
+      "primary": "claude-3-5-sonnet-20241022",
+      "secondary": "claude-3-opus-20240229",
+      "fast": "claude-3-haiku-20241022"
+    }
+  }
+}

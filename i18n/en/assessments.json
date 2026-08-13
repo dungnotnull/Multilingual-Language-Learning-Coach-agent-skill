@@ -1,0 +1,101 @@
+{
+  "assessment_types": {
+    "cefr_diagnostic": "CEFR Placement Assessment",
+    "placement": "Course Placement Test",
+    "progress": "Progress Checkpoint",
+    "proficiency": "Proficiency Evaluation"
+  },
+  "instructions": {
+    "listening": {
+      "title": "Listening Section",
+      "description": "You will hear audio clips and answer questions about what you heard.",
+      "tip": "Listen carefully. You will hear each clip only twice.",
+      "example": "Example: Listen to the conversation and choose the correct response."
+    },
+    "reading": {
+      "title": "Reading Section",
+      "description": "Read the passages and answer comprehension questions.",
+      "tip": "Read each passage completely before answering questions.",
+      "example": "Example: Read the text and identify the main idea."
+    },
+    "grammar": {
+      "title": "Grammar Section",
+      "description": "Choose the correct grammatical form to complete sentences.",
+      "tip": "Pay attention to context and tense.",
+      "example": "Example: Select the verb form that correctly completes the sentence."
+    },
+    "vocabulary": {
+      "title": "Vocabulary Section",
+      "description": "Demonstrate your vocabulary knowledge through various question types.",
+      "tip": "Consider context and collocations.",
+      "example": "Example: Choose the word that best completes the sentence."
+    },
+    "writing": {
+      "title": "Writing Section",
+      "description": "Complete writing tasks based on given prompts.",
+      "tip": "Organize your ideas before writing. Check your work.",
+      "example": "Example: Write a short paragraph describing your daily routine."
+    },
+    "speaking": {
+      "title": "Speaking Section",
+      "description": "Record your responses to spoken prompts.",
+      "tip": "Speak clearly and at a natural pace.",
+      "example": "Example: Describe this picture for 60 seconds."
+    }
+  },
+  "question_types": {
+    "multiple_choice": "Select the best answer from the options",
+    "fill_blank": "Type the missing word or phrase",
+    "matching": "Match items from column A with column B",
+    "ordering": "Arrange the items in the correct order",
+    "short_answer": "Type a brief response",
+    "essay": "Write a detailed response",
+    "recording": "Record your spoken response",
+    "drag_drop": "Drag items to the correct location"
+  },
+  "scoring": {
+    "cefr_levels": {
+      "A1": "Can understand and use familiar everyday expressions and basic phrases",
+      "A2": "Can communicate in simple, routine tasks requiring a simple exchange of information",
+      "B1": "Can deal with most situations likely to arise while traveling and describe experiences",
+      "B2": "Can understand the main ideas of complex text and interact with native speakers with fluency",
+      "C1": "Can express ideas fluently and spontaneously without much obvious searching for expressions",
+      "C2": "Can understand virtually everything and express oneself with precision and nuance"
+    },
+    "skill_breakdown": "Performance by Skill Area",
+    "overall_score": "Overall Score",
+    "proficient": "Proficient",
+    "developing": "Developing",
+    "emerging": "Emerging",
+    "needs_attention": "Needs Attention"
+  },
+  "timing": {
+    "section_time_remaining": "{{minutes}} minutes remaining in this section",
+    "assessment_time_remaining": "{{minutes}} minutes remaining overall",
+    "time_expired": "Time has expired for this section",
+    "pace_yourself": "Pace yourself to ensure you complete all sections",
+    "time_warning": "You have less than 5 minutes remaining"
+  },
+  "results": {
+    "title": "Assessment Results",
+    "level_achieved": "Level Achieved: {{level}}",
+    "next_steps": "Recommended Next Steps",
+    "strengths": "Your Strengths",
+    "areas_for_improvement": "Areas for Improvement",
+    "detailed_report": "View Detailed Report",
+    "retake_in": "You can retake this assessment in {{days}} days",
+    "compare_previous": "Compare with Previous Results"
+  },
+  "recommendations": {
+    "focus_areas": "Based on your results, focus on these areas:",
+    "suggested_lessons": "Recommended Lessons",
+    "practice_frequency": "Practice these skills {{frequency}}",
+    "next_assessment": "Take your next assessment in {{weeks}} weeks"
+  },
+  "accessibility": {
+    "screen_reader_compatible": "This assessment is compatible with screen readers",
+    "extra_time": "Need extra time? Enable accommodations in settings",
+    "font_size": "Adjust font size for better readability",
+    "high_contrast": "Enable high contrast mode"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "app_name": "Tuteur Multilingue",
+  "supported_languages": {
+    "EN": "anglais",
+    "JP": "japonais",
+    "CN": "chinois (mandarin)",
+    "KR": "coréen",
+    "VN": "vietnamien",
+    "RU": "russe",
+    "FR": "français",
+    "TH": "thaï"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "lessons": "Leçons",
+    "practice": "Pratique",
+    "assessments": "Évaluations",
+    "progress": "Progrès",
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "logout": "Déconnexion"
+  },
+  "buttons": {
+    "start": "Commencer",
+    "continue": "Continuer",
+    "submit": "Soumettre",
+    "skip": "Passer",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "retry": "Réessayer",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "back": "Retour"
+  },
+  "forms": {
+    "username": "Nom d'utilisateur",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "confirm_password": "Confirmer le mot de passe",
+    "native_language": "Langue maternelle",
+    "target_language": "Langue cible",
+    "current_level": "Niveau actuel",
+    "learning_goals": "Objectifs d'apprentissage",
+    "weekly_time": "Temps d'étude hebdomadaire (minutes)",
+    "learning_style": "Style d'apprentissage",
+    "username_required": "Le nom d'utilisateur est requis",
+    "email_required": "L'adresse e-mail est requise",
+    "password_required": "Le mot de passe est requis",
+    "password_min_length": "Le mot de passe doit contenir au moins 8 caractères",
+    "passwords_dont_match": "Les mots de passe ne correspondent pas"
+  },
+  "levels": {
+    "A1": "Débutant - Peut comprendre et utiliser des expressions familières et des phrases simples",
+    "A2": "Élémentaire - Peut communiquer lors de tâches simples et routinières sur des sujets familiers",
+    "B1": "Intermédiaire - Peut gérer la plupart des situations en voyage et décrire des expériences",
+    "B2": "Intermédiaire Supérieur - Peut comprendre des textes complexes et interagir couramment avec des locuteurs natifs",
+    "C1": "Avancé - Peut exprimer des idées couramment et spontanément",
+    "C2": "Maîtrise - Peut comprendre pratiquement tout et s'exprimer avec précision"
+  },
+  "skills": {
+    "listening": "Écoute",
+    "reading": "Lecture",
+    "speaking": "Parole",
+    "writing": "Écriture",
+    "grammar": "Grammaire",
+    "vocabulary": "Vocabulaire",
+    "pronunciation": "Prononciation"
+  },
+  "learning_styles": {
+    "visual": "Visuel - Apprend mieux avec des images, des schémas et du texte",
+    "auditory": "Auditif - Apprend mieux en écoutant et en parlant",
+    "kinesthetic": "Kinesthésique - Apprend mieux par des activités pratiques",
+    "mixed": "Mixte - Utilise diverses méthodes d'apprentissage"
+  },
+  "time_commitments": {
+    "30": "Léger - 30 min/jour (3,5 heures/semaine)",
+    "90": "Modéré - 90 min/jour (10,5 heures/semaine)",
+    "180": "Intensif - 180 min/jour (21 heures/semaine)",
+    "300": "Immersion - 300 min/jour (35 heures/semaine)"
+  },
+  "session_types": {
+    "diagnostic": "Évaluation Diagnostique",
+    "lesson": "Leçon Interactive",
+    "practice": "Session de Pratique",
+    "role_play": "Scénario de Jeu de Rôle",
+    "srs_review": "Révision avec Répétition Espacée"
+  },
+  "messages": {
+    "welcome": "Bienvenue sur Tuteur Multilingue !",
+    "select_language": "Sélectionnez la langue que vous souhaitez apprendre :",
+    "assess_level": "Évaluons votre niveau actuel pour personnaliser votre expérience d'apprentissage.",
+    "ready_to_start": "Vous êtes prêt à commencer ! Cliquez sur le bouton ci-dessous pour commencer votre première leçon.",
+    "lesson_complete": "Leçon Terminée ! Excellent travail !",
+    "session_complete": "Session Terminée ! Voici vos progrès :",
+    "item_correct": "Correct !",
+    "item_incorrect": "Pas tout à fait. La bonne réponse est :",
+    "try_again": "Réessayez. Vous pouvez y arriver !",
+    "break_reminder": "Vous étudiez depuis un moment. Voulez-vous faire une courte pause ?",
+    "daily_goal_complete": "Objectif quotidien atteint ! Excellent travail aujourd'hui.",
+    "streak_achievement": "Série de {{count}} jours ! Continuez ainsi !",
+    "level_up": "Félicitations ! Vous avez atteint le niveau {{level}} !",
+    "new_unlocked": "Nouveau contenu débloqué !"
+  },
+  "errors": {
+    "generic": "Un problème est survenu. Veuillez réessayer.",
+    "network": "Erreur réseau. Veuillez vérifier votre connexion.",
+    "auth_required": "Veuillez vous connecter pour continuer.",
+    "insufficient_permissions": "Vous n'avez pas la permission d'accéder à ce contenu.",
+    "not_found": "La ressource demandée n'a pas été trouvée.",
+    "rate_limit": "Trop de demandes. Veuillez patienter un moment.",
+    "session_expired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "invalid_input": "Entrée invalide. Veuillez vérifier et réessayer."
+  },
+  "loading": {
+    "default": "Chargement...",
+    "lessons": "Chargement des leçons...",
+    "assessment": "Préparation de l'évaluation...",
+    "profile": "Chargement du profil...",
+    "saving": "Enregistrement..."
+  },
+  "empty_states": {
+    "no_lessons": "Aucune leçon disponible pour le moment. Revenez bientôt !",
+    "no_progress": "Commencez à apprendre pour suivre vos progrès ici.",
+    "no_recommendations": "Complétez plus d'activités pour obtenir des recommandations personnalisées."
+  }
+}

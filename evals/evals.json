@@ -1,0 +1,342 @@
+{
+  "skill_name": "multilingual-language-tutor",
+  "version": "1.0.0",
+  "description": "Comprehensive test cases for multilingual language tutor covering 8 languages at 3 CEFR levels",
+  "evals": [
+    {
+      "id": 1,
+      "name": "english-diagnostic-a1",
+      "prompt": "Assess my English level. I'm a beginner who knows a few words but can't really communicate yet.",
+      "expected_output": "CEFR diagnostic assessment resulting in A1 or A2 level assignment with confidence score, covering vocabulary, grammar, comprehension, and production skills",
+      "assertions": [
+        {
+          "name": "cefr_level_assigned",
+          "check": "Output includes a CEFR level (A1, A2, B1, B2, C1, or C2)"
+        },
+        {
+          "name": "confidence_score",
+          "check": "Output includes a confidence score (0.0-1.0)"
+        },
+        {
+          "name": "skill_breakdown",
+          "check": "Output includes assessment of multiple skills (listening, reading, speaking, writing)"
+        },
+        {
+          "name": "beginner_appropriate",
+          "check": "Assigned level is A1 or A2 (not higher than appropriate for beginner)"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "japanese-lesson-b1",
+      "prompt": "Create a B1 level Japanese lesson about daily routines, focusing on vocabulary and present tense grammar.",
+      "expected_output": "Structured lesson following the lesson template format with learning objectives, warm-up, core content, practice, production, and wrap-up sections, all at B1 level for Japanese",
+      "assertions": [
+        {
+          "name": "lesson_structure",
+          "check": "Output includes all lesson sections: learning objectives, warm-up, core content, practice, production, wrap-up"
+        },
+        {
+          "name": "cefr_aligned",
+          "check": "Lesson content is appropriate for B1 level (intermediate, not too basic or advanced)"
+        },
+        {
+          "name": "vocabulary_focus",
+          "check": "Lesson includes vocabulary related to daily routines"
+        },
+        {
+          "name": "grammar_focus",
+          "check": "Lesson includes grammar explanation for present tense in Japanese"
+        },
+        {
+          "name": "srs_integration",
+          "check": "Lesson mentions SRS or spaced repetition"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "chinese-pronunciation-coaching",
+      "prompt": "Help me with Chinese pronunciation. I'm struggling with tones and can't distinguish between first and second tone.",
+      "expected_output": "Pronunciation coaching addressing Chinese tones, with specific guidance on first and second tone distinction, including minimal pairs and practice suggestions",
+      "assertions": [
+        {
+          "name": "target_phonetics",
+          "check": "Output addresses Chinese tones specifically"
+        },
+        {
+          "name": "contrastive_analysis",
+          "check": "Output explains the difference between first and second tone"
+        },
+        {
+          "name": "practice_provided",
+          "check": "Output includes practice suggestions or minimal pairs"
+        },
+        {
+          "name": "encouraging_tone",
+          "check": "Output maintains encouraging, non-critical tone"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "french-role-play-transactional",
+      "prompt": "Let's practice a restaurant scenario in French at A2 level. I want to order food and handle a problem with my order.",
+      "expected_output": "Role-play scenario setup with context, learner role, AI role, information gap, language functions, and success criteria, all at A2 level for French",
+      "assertions": [
+        {
+          "name": "scenario_structure",
+          "check": "Output includes scenario context, roles, information gap, and success criteria"
+        },
+        {
+          "name": "transactional_type",
+          "check": "Scenario is transactional (achieving concrete goal)"
+        },
+        {
+          "name": "cefr_appropriate",
+          "check": "Scenario complexity is appropriate for A2 level"
+        },
+        {
+          "name": "language_functions",
+          "check": "Output lists specific language functions needed"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "korean-srs-integration",
+      "prompt": "I'm learning Korean and want to practice vocabulary with spaced repetition. Show me how you'd integrate SRS into a lesson about food vocabulary.",
+      "expected_output": "Lesson or explanation that shows how SRS items are naturally integrated into the lesson flow, with specific Korean food vocabulary examples and review scheduling",
+      "assertions": [
+        {
+          "name": "srs_explained",
+          "check": "Output explains or demonstrates SRS integration"
+        },
+        {
+          "name": "vocabulary_context",
+          "check": "Output includes Korean food vocabulary"
+        },
+        {
+          "name": "natural_integration",
+          "check": "SRS items flow naturally within lesson, not artificially added"
+        },
+        {
+          "name": "review_mechanism",
+          "check": "Output explains when/how items will be reviewed"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "russian-grammar-b2",
+      "prompt": "I'm at B2 level in Russian and struggle with verb aspects. Create a lesson focused on perfective vs. imperfective verbs.",
+      "expected_output": "B2-level Russian lesson on verb aspects with clear explanations, examples, practice activities, and appropriate complexity for upper-intermediate learners",
+      "assertions": [
+        {
+          "name": "grammar_focus",
+          "check": "Lesson focuses on verb aspects (perfective/imperfective)"
+        },
+        {
+          "name": "cefr_b2_appropriate",
+          "check": "Lesson content is appropriate for B2 level (upper-intermediate)"
+        },
+        {
+          "name": "examples_provided",
+          "check": "Lesson includes multiple examples of verb aspects"
+        },
+        {
+          "name": "practice_included",
+          "check": "Lesson includes practice activities"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "vietnamese-a1-complete-lesson",
+      "prompt": "I'm a complete beginner in Vietnamese. Create a full A1 lesson teaching me basic greetings and self-introductions.",
+      "expected_output": "Complete A1 lesson following the template structure, teaching Vietnamese greetings and self-introductions, with appropriate beginner-level content and encouraging tone",
+      "assertions": [
+        {
+          "name": "complete_lesson",
+          "check": "Output includes all lesson sections from warm-up to wrap-up"
+        },
+        {
+          "name": "a1_content",
+          "check": "Content is appropriate for complete beginners (A1 level)"
+        },
+        {
+          "name": "topic_focused",
+          "check": "Lesson covers greetings and self-introductions"
+        },
+        {
+          "name": "vietnamese_specific",
+          "check": "Content is specific to Vietnamese language and culture"
+        },
+        {
+          "name": "encouraging",
+          "check": "Output maintains low affective filter with encouraging tone"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "thai-pronunciation-challenges",
+      "prompt": "Explain the main pronunciation challenges for English speakers learning Thai, focusing on tones and syllable structure.",
+      "expected_output": "Detailed explanation of Thai pronunciation challenges for English L1 speakers, covering the 5-tone system, syllable structure, and specific interference patterns from English",
+      "assertions": [
+        {
+          "name": "phonetic_challenges",
+          "check": "Output explains Thai pronunciation challenges"
+        },
+        {
+          "name": "l1_interference",
+          "check": "Output addresses English speaker challenges specifically"
+        },
+        {
+          "name": "tones_covered",
+          "check": "Output explains the Thai tone system"
+        },
+        {
+          "name": "syllable_structure",
+          "check": "Output addresses Thai syllable structure"
+        },
+        {
+          "name": "practice_suggestions",
+          "check": "Output includes practice suggestions or strategies"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "error-correction-calibration",
+      "prompt": "Here's my English writing: 'I go to shop yesterday and buy some foods. It was very good and I eat with my family.' Give me feedback that's calibrated for a B1 learner.",
+      "expected_output": "Calibrated error correction feedback addressing errors appropriately for B1 level, with positive feedback first, prioritized errors, and encouraging tone",
+      "assertions": [
+        {
+          "name": "positive_first",
+          "check": "Feedback starts with positive comments"
+        },
+        {
+          "name": "error_prioritization",
+          "check": "Feedback prioritizes global errors over local ones"
+        },
+        {
+          "name": "level_appropriate",
+          "check": "Correction method is appropriate for B1 level (explicit feedback)"
+        },
+        {
+          "name": "encouraging_tone",
+          "check": "Feedback maintains encouraging tone (affective filter awareness)"
+        },
+        {
+          "name": "practice_opportunity",
+          "check": "Feedback includes opportunity to practice corrections"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "progress-tracking-demo",
+      "prompt": "I've been studying Spanish for 3 months, practicing 30 minutes daily. I've completed 20 lessons and my SRS retention is 85%. Analyze my progress and give recommendations.",
+      "expected_output": "Progress analysis showing retention rate, time alignment, practice balance (where detectable), plateau/breakthrough analysis, and specific adaptation recommendations",
+      "assertions": [
+        {
+          "name": "metrics_calculated",
+          "check": "Output calculates or discusses retention metrics"
+        },
+        {
+          "name": "time_analysis",
+          "check": "Output analyzes study time alignment"
+        },
+        {
+          "name": "recommendations_provided",
+          "check": "Output provides specific recommendations"
+        },
+        {
+          "name": "constructive_tone",
+          "check": "Output maintains constructive, supportive tone"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "comprehensible-input-i-plus-one",
+      "prompt": "Create a B2-level English reading passage about climate change that follows the i+1 principle. Explain how you've applied comprehensible input theory.",
+      "expected_output": "Reading passage at B2 level with approximately 95-98% known vocabulary, 1-2 new grammatical patterns, followed by explanation of how i+1 principle was applied",
+      "assertions": [
+        {
+          "name": "appropriate_level",
+          "check": "Passage is appropriate for B2 level (not too easy/hard)"
+        },
+        {
+          "name": "vocabulary_control",
+          "check": "Passage appears to have limited new vocabulary (i+1 principle)"
+        },
+        {
+          "name": "comprehensible_input_explained",
+          "check": "Output explains how comprehensible input theory was applied"
+        },
+        {
+          "name": "glossary_included",
+          "check": "Output includes glossary or vocabulary support for new items"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "name": "communicative-approach-role-play",
+      "prompt": "Create a B1-level English role-play scenario that's purely communicative (focus on meaning over form), involving planning a weekend trip with a friend.",
+      "expected_output": "Communicative role-play scenario with information gap, focus on meaning negotiation, minimal focus on grammatical accuracy during the task",
+      "assertions": [
+        {
+          "name": "communicative_focus",
+          "check": "Scenario emphasizes communication over accuracy"
+        },
+        {
+          "name": "information_gap",
+          "check": "Scenario includes clear information gap"
+        },
+        {
+          "name": "task_based",
+          "check": "Scenario has concrete task/outcome goal"
+        },
+        {
+          "name": "meaning_priority",
+          "check": "Instructions prioritize successful communication over grammatical accuracy"
+        }
+      ],
+      "files": []
+    }
+  ],
+  "metadata": {
+    "languages_tested": ["EN", "JP", "CN", "KR", "VN", "RU", "FR", "TH"],
+    "levels_tested": ["A1", "A2", "B1", "B2"],
+    "capabilities_tested": [
+      "cefr_diagnostic",
+      "lesson_generation",
+      "pronunciation_coaching",
+      "role_play",
+      "srs_integration",
+      "error_correction",
+      "progress_tracking",
+      "comprehensible_input",
+      "communicative_approach"
+    ],
+    "total_evals": 12,
+    "coverage_8_languages": true,
+    "coverage_4_levels": true,
+    "coverage_all_capabilities": true
+  }
+}

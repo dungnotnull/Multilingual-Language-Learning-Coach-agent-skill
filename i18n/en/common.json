@@ -1,0 +1,129 @@
+{
+  "app_name": "Multilingual Language Tutor",
+  "supported_languages": {
+    "EN": "English",
+    "JP": "Japanese",
+    "CN": "Chinese (Mandarin)",
+    "KR": "Korean",
+    "VN": "Vietnamese",
+    "RU": "Russian",
+    "FR": "French",
+    "TH": "Thai"
+  },
+  "navigation": {
+    "home": "Home",
+    "lessons": "Lessons",
+    "practice": "Practice",
+    "assessments": "Assessments",
+    "progress": "Progress",
+    "profile": "Profile",
+    "settings": "Settings",
+    "logout": "Log Out"
+  },
+  "buttons": {
+    "start": "Start",
+    "continue": "Continue",
+    "submit": "Submit",
+    "skip": "Skip",
+    "next": "Next",
+    "previous": "Previous",
+    "retry": "Try Again",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back"
+  },
+  "forms": {
+    "username": "Username",
+    "email": "Email Address",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "native_language": "Native Language",
+    "target_language": "Target Language",
+    "current_level": "Current Level",
+    "learning_goals": "Learning Goals",
+    "weekly_time": "Weekly Study Time (minutes)",
+    "learning_style": "Learning Style",
+    "username_required": "Username is required",
+    "email_required": "Email is required",
+    "password_required": "Password is required",
+    "password_min_length": "Password must be at least 8 characters",
+    "passwords_dont_match": "Passwords do not match"
+  },
+  "levels": {
+    "A1": "Beginner - Can understand and use familiar everyday expressions and very basic phrases",
+    "A2": "Elementary - Can communicate in simple, routine tasks on familiar topics",
+    "B1": "Intermediate - Can deal with most situations while traveling and describe experiences",
+    "B2": "Upper Intermediate - Can understand complex texts and interact with native speakers fluently",
+    "C1": "Advanced - Can express ideas fluently and spontaneously without much searching",
+    "C2": "Proficient - Can understand virtually everything and express oneself with precision"
+  },
+  "skills": {
+    "listening": "Listening",
+    "reading": "Reading",
+    "speaking": "Speaking",
+    "writing": "Writing",
+    "grammar": "Grammar",
+    "vocabulary": "Vocabulary",
+    "pronunciation": "Pronunciation"
+  },
+  "learning_styles": {
+    "visual": "Visual - I learn best through images, diagrams, and written text",
+    "auditory": "Auditory - I learn best through listening and speaking",
+    "kinesthetic": "Kinesthetic - I learn best through hands-on activities",
+    "mixed": "Mixed - I use a variety of learning methods"
+  },
+  "time_commitments": {
+    "30": "Light - 30 min/day (3.5 hours/week)",
+    "90": "Moderate - 90 min/day (10.5 hours/week)",
+    "180": "Intensive - 180 min/day (21 hours/week)",
+    "300": "Immersion - 300 min/day (35 hours/week)"
+  },
+  "session_types": {
+    "diagnostic": "Diagnostic Assessment",
+    "lesson": "Interactive Lesson",
+    "practice": "Practice Session",
+    "role_play": "Role-Play Scenario",
+    "srs_review": "Spaced Repetition Review"
+  },
+  "messages": {
+    "welcome": "Welcome to Multilingual Language Tutor!",
+    "select_language": "Select the language you want to learn:",
+    "assess_level": "Let's assess your current level to personalize your learning experience.",
+    "ready_to_start": "You're ready to begin! Click the button below to start your first lesson.",
+    "lesson_complete": "Lesson Complete! Great work!",
+    "session_complete": "Session Complete! Here's your progress:",
+    "item_correct": "Correct!",
+    "item_incorrect": "Not quite right. The correct answer is:",
+    "try_again": "Try again. You've got this!",
+    "break_reminder": "You've been studying for a while. Take a short break?",
+    "daily_goal_complete": "Daily study goal reached! Amazing work today.",
+    "streak_achievement": "{{count}} day streak! Keep it up!",
+    "level_up": "Congratulations! You've reached {{level}} level!",
+    "new_unlocked": "New content unlocked!"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Network error. Please check your connection.",
+    "auth_required": "Please log in to continue.",
+    "insufficient_permissions": "You don't have permission to access this.",
+    "not_found": "The requested resource was not found.",
+    "rate_limit": "Too many requests. Please wait a moment.",
+    "session_expired": "Your session has expired. Please log in again.",
+    "invalid_input": "Invalid input provided. Please check and try again."
+  },
+  "loading": {
+    "default": "Loading...",
+    "lessons": "Loading lessons...",
+    "assessment": "Preparing assessment...",
+    "profile": "Loading profile...",
+    "saving": "Saving..."
+  },
+  "empty_states": {
+    "no_lessons": "No lessons available yet. Check back soon!",
+    "no_progress": "Start learning to track your progress here.",
+    "no_recommendations": "Complete more activities to get personalized recommendations."
+  }
+}

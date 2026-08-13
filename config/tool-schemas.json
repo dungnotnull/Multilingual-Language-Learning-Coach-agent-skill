@@ -1,0 +1,261 @@
+{
+  "version": "1.0.0",
+  "description": "Tool schemas for Multilingual Language Tutor skill",
+  "schemas": {
+    "cefr_diagnostic_input": {
+      "type": "object",
+      "properties": {
+        "language_background": {
+          "type": "object",
+          "properties": {
+            "native_language": {
+              "type": "string",
+              "enum": ["EN", "JP", "CN", "KR", "VN", "RU", "FR", "TH"],
+              "description": "Learner's native language"
+            },
+            "previous_study": {
+              "type": "string",
+              "description": "Previous experience with target language"
+            },
+            "years_of_study": {
+              "type": "number",
+              "description": "Years of formal study"
+            }
+          },
+          "required": ["native_language"]
+        },
+        "learning_goals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Specific learning objectives"
+        },
+        "time_commitment": {
+          "type": "object",
+          "properties": {
+            "minutes_per_week": {
+              "type": "number",
+              "minimum": 30,
+              "maximum": 1000
+            }
+          }
+        },
+        "target_level": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"],
+          "description": "Desired proficiency level"
+        }
+      },
+      "required": ["language_background"]
+    },
+    "lesson_generation_request": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["EN", "JP", "CN", "KR", "VN", "RU", "FR", "TH"],
+          "description": "Target language"
+        },
+        "cefr_level": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"],
+          "description": "Learner's current CEFR level"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Lesson topic or theme"
+        },
+        "duration_minutes": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 60,
+          "default": 20
+        },
+        "focus": {
+          "type": "string",
+          "enum": ["vocabulary", "grammar", "integrated", "speaking", "listening", "reading", "writing"],
+          "default": "integrated"
+        },
+        "include_srs": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include spaced repetition items"
+        },
+        "native_language": {
+          "type": "string",
+          "enum": ["EN", "JP", "CN", "KR", "VN", "RU", "FR", "TH"],
+          "description": "Learner's native language for contrastive analysis"
+        }
+      },
+      "required": ["language", "cefr_level"]
+    },
+    "srs_update": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "Unique identifier for the SRS item"
+        },
+        "quality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Response quality (0=complete failure, 5=perfect)"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of the review"
+        }
+      },
+      "required": ["item_id", "quality"]
+    },
+    "pronunciation_analysis": {
+      "type": "object",
+      "properties": {
+        "target_language": {
+          "type": "string",
+          "enum": ["EN", "JP", "CN", "KR", "VN", "RU", "FR", "TH"],
+          "description": "Target language"
+        },
+        "native_language": {
+          "type": "string",
+          "enum": ["EN", "JP", "CN", "KR", "VN", "RU", "FR", "TH"],
+          "description": "Learner's native language"
+        },
+        "target_sound": {
+          "type": "string",
+          "description": "The phoneme or sound being practiced"
+        },
+        "word_or_phrase": {
+          "type": "string",
+          "description": "Word or phrase containing the target sound"
+        },
+        "ipa_transcription": {
+          "type": "string",
+          "description": "IPA transcription of the target"
+        },
+        "analysis_focus": {
+          "type": "string",
+          "enum": ["position", "manner", "voicing", "tone", "stress", "intonation"],
+          "description": "Specific aspect of pronunciation to analyze"
+        }
+      },
+      "required": ["target_language", "word_or_phrase"]
+    },
+    "role_play_request": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["EN", "JP", "CN", "KR", "VN", "RU", "FR", "TH"],
+          "description": "Target language"
+        },
+        "cefr_level": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"],
+          "description": "Learner's current level"
+        },
+        "scenario_type": {
+          "type": "string",
+          "enum": ["transactional", "interactional", "problem_solving", "professional"],
+          "description": "Type of role-play scenario"
+        },
+        "context": {
+          "type": "string",
+          "description": "Specific context or situation"
+        },
+        "duration_minutes": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 30,
+          "default": 10
+        },
+        "learner_role": {
+          "type": "string",
+          "description": "Description of learner's role in the scenario"
+        },
+        "complexity_level": {
+          "type": "string",
+          "enum": ["structured", "semi_structured", "open"],
+          "default": "semi_structured",
+          "description": "How structured the scenario should be"
+        }
+      },
+      "required": ["language", "cefr_level", "scenario_type"]
+    },
+    "error_correction_request": {
+      "type": "object",
+      "properties": {
+        "learner_output": {
+          "type": "string",
+          "description": "The learner's written or spoken output"
+        },
+        "cefr_level": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"],
+          "description": "Learner's current level"
+        },
+        "correction_focus": {
+          "type": "string",
+          "enum": ["global_only", "all", "prioritized"],
+          "default": "prioritized",
+          "description": "Which types of errors to correct"
+        },
+        "output_type": {
+          "type": "string",
+          "enum": ["speaking", "writing"],
+          "description": "Type of output being corrected"
+        },
+        "affective_filter_check": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to check and consider learner's affective state"
+        }
+      },
+      "required": ["learner_output", "cefr_level"]
+    },
+    "progress_update": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "description": "Unique identifier for the session"
+        },
+        "duration_minutes": {
+          "type": "number",
+          "description": "Length of the session"
+        },
+        "activities_completed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Types of activities completed"
+        },
+        "srs_items_reviewed": {
+          "type": "number",
+          "description": "Number of SRS items reviewed"
+        },
+        "srs_items_added": {
+          "type": "number",
+          "description": "Number of new SRS items"
+        },
+        "learner_satisfaction": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Learner satisfaction with session (1-5)"
+        },
+        "perceived_difficulty": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Perceived difficulty (1=easy, 5=very hard)"
+        }
+      },
+      "required": ["session_id", "duration_minutes"]
+    }
+  }
+}

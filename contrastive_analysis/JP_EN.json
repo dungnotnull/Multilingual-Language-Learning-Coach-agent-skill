@@ -1,0 +1,404 @@
+{
+  "language_pair": {
+    "source": "JP",
+    "target": "EN",
+    "source_name": "Japanese",
+    "target_name": "English"
+  },
+  "analysis_summary": {
+    "difficulty_level": "high",
+    "estimated_hours_to_b2": "2000",
+    "key_challenges": [
+      "Complex English phonology (12+ vowels vs 5 Japanese, consonant clusters)",
+      "Articles (a/an/the) don't exist in Japanese",
+      "English requires subject pronouns (Japanese drops them)",
+      "Verb conjugations and irregular verbs",
+      "English stress and intonation patterns",
+      "Do-support for questions and negation",
+      "Prepositions instead of particles",
+      "Relative clauses and complex sentence structures"
+    ],
+    "advantages": [
+      "Similar basic word order possibilities (both can be SVO)",
+      "No grammatical gender in either language",
+      "Japanese has many English loanwords (katakana words)",
+      "Both use similar concept of tense (past/non-past)"
+    ]
+  },
+  "phonology": {
+    "consonants": {
+      "interference": "high",
+      "challenges": [
+        "English /θ/ (think) and /ð/ (this) don't exist in Japanese",
+        "Japanese /r/ is a tap, English /r/ and /l/ are distinct",
+        "Consonant clusters (str, spl, nts) don't exist in Japanese",
+        "Japanese consonants never syllable-final (except /n/)",
+        "English /v/ vs /b/ distinction problematic"
+      ],
+      "teaching_priority": "critical",
+      "common_errors": [
+        "'Sink' for 'think', 'zose' for 'those' (th/s, th/z)",
+        "'Light' ↔ 'right' confusion (r/l)",
+        "'Sutoru' for 'street' (cluster reduction + epenthesis)",
+        "'Verry' for 'very' (v/b confusion)",
+        "'Desuku' for 'desk' (final consonant + vowel)"
+      ]
+    },
+    "vowels": {
+      "interference": "high",
+      "challenges": [
+        "Japanese has 5 vowels, English 12+",
+        "No distinction between /i/ and /ɪ/ (ship vs sheep)",
+        "No distinction between /u/ and /ʊ/ (full vs book)",
+        "No distinction between /æ/ and /ɛ/ (bad vs bed)",
+        "English diphthongs become monophthongs",
+        "Schwa /ə/ doesn't exist in Japanese"
+      ],
+      "teaching_priority": "critical",
+      "common_errors": [
+        "'Ship' for 'sheep', 'bit' for 'beat' (i/ɪ confusion)",
+        "'Pull' for 'pool', 'full' for 'fool' (u/ʊ confusion)",
+        "'Sat' for 'set', 'bad' for 'bed' (æ/ɛ confusion)",
+        "'Goh' for 'go', 'boh' for 'boat' (diphthong loss)",
+        "'Movī' for 'movie' (schwa insertion)"
+      ]
+    },
+    "prosody": {
+      "interference": "moderate",
+      "challenges": [
+        "Japanese is mora-timed (even rhythm), English stress-timed",
+        "Japanese pitch-accent, English stress-accent",
+        "English stress patterns unpredictable",
+        "Intonation contours differ significantly",
+        "Japanese sentence-final particles affect prosody"
+      ],
+      "teaching_priority": "high",
+      "common_errors": [
+        "'PHOtograph' instead of 'PHOtoGraph' (stress placement)",
+        "Flat intonation on questions",
+        "Missing sentence stress on content words",
+        "Incorrect rhythm in multisyllabic words"
+      ]
+    },
+    "recommendations": [
+      "Teach English vowels with extensive minimal pair drills",
+      "Use spectrogram apps for visual pronunciation feedback",
+      "Practice consonant clusters with backward build-up",
+      "Teach schwa as 'lazy' vowel",
+      "Use kinesthetic methods for stress (tapping, clapping)",
+      "Practice linking and connected speech early"
+    ]
+  },
+  "grammar": {
+    "articles": {
+      "interference": "critical",
+      "challenges": [
+        "Japanese has no articles (a/an/the)",
+        "Concept of definiteness unfamiliar",
+        "Generic vs specific usage confusing"
+      ],
+      "common_errors": [
+        "*I bought car.",
+        "*Please pass me salt.",
+        "*I like the cats. (generic use with 'the')",
+        "*He is teacher. (missing article)"
+      ],
+      "teaching_priority": "critical",
+      "recommendations": [
+        "Teach article decision trees",
+        "Use color-coding for article patterns",
+        "Practice with noun phrase scaffolding",
+        "Teach article rules with exceptions explicitly"
+      ]
+    },
+    "pronouns_and_subjects": {
+      "interference": "high",
+      "challenges": [
+        "Japanese frequently drops subjects (pro-drop)",
+        "Speakers omit required English subjects",
+        "Japanese pronouns differ by formality",
+        "Overuse of pronouns where not needed"
+      ],
+      "common_errors": [
+        "*Went to store yesterday. (missing 'I')",
+        "*My mother, she is teacher. (redundant pronoun)",
+        "*Ate lunch. (missing subject)",
+        "*Inappropriate pronoun choice (too informal/formal)"
+      ],
+      "teaching_priority": "high",
+      "recommendations": [
+        "Teach subject insertion as mandatory rule",
+        "Practice subject-verb agreement together",
+        "Use color-coding for subjects in sentences",
+        "Contrast with Japanese pro-drop patterns"
+      ]
+    },
+    "word_order": {
+      "interference": "moderate",
+      "challenges": [
+        "Japanese basic SOV, English SVO",
+        "English modifiers come before nouns, Japanese after",
+        "Time/place expressions work differently"
+      ],
+      "examples": [
+        {
+          "japanese": "Watashi wa sushi o taberu.",
+          "literal": "I topic sushi object eat.",
+          "english": "I eat sushi."
+        },
+        {
+          "japanese": "Kinō mise e ikimashita.",
+          "literal": "Yesterday store to went.",
+          "english": "Yesterday I went to the store."
+        },
+        {
+          "japanese": "Akai kuruma (red car)",
+          "literal": "Adjective + noun",
+          "english": "red car (same order)"
+        }
+      ],
+      "teaching_priority": "medium"
+    },
+    "questions": {
+      "interference": "critical",
+      "challenges": [
+        "Japanese uses 'ka' particle (no word order change)",
+        "English requires auxiliary inversion (do-support)",
+        "Wh-words stay in-situ in Japanese",
+        "Yes/no vs wh- question structure differences"
+      ],
+      "common_errors": [
+        "*You like sushi? (missing do)",
+        "*What you ate? (missing did, word order)",
+        "*Where you went? (missing did)",
+        "*You have a car? (missing do)"
+      ],
+      "teaching_priority": "critical",
+      "recommendations": [
+        "Teach do-support as empty verb",
+        "Use transformation drills (statement → question)",
+        "Practice wh-movement visually",
+        "Color-code question elements"
+      ]
+    },
+    "plurals": {
+      "interference": "moderate",
+      "challenges": [
+        "Japanese indicates plurality with context or suffixes (-tachi),
+         but often implied",
+        "English requires plural -s for count nouns",
+        "Irregular plurals (child→children) problematic"
+      ],
+      "common_errors": [
+        "*Three student came to class.",
+        "*I bought two book.",
+        "*Many people is here."
+      ],
+      "teaching_priority": "high"
+    },
+    "tense_and_aspect": {
+      "interference": "moderate",
+      "challenges": [
+        "Japanese has past/non-past, not full tense system",
+        "English perfect aspects don't exist in Japanese",
+        "Progressive forms used differently"
+      ],
+      "common_errors": [
+        "*I am in Tokyo since 2020. (present perfect needed)",
+        "*I have eaten lunch yesterday. (past simple needed)",
+        "*I knowing him for years. (continuous vs perfect)"
+      ],
+      "teaching_priority": "medium",
+      "recommendations": [
+        "Teach tenses with timelines",
+        "Practice tense transformation drills",
+        "Contrast progressive vs perfect explicitly",
+        "Use time marker charts"
+      ]
+    },
+    "prepositions": {
+      "interference": "high",
+      "challenges": [
+        "Japanese uses particles (wa, ga, o, ni, de) instead of prepositions",
+        "English preposition use idiomatic and unpredictable",
+        "Different concepts of space and motion"
+      ],
+      "common_errors": [
+        "*I arrived to Tokyo.",
+        "*I'm good in English.",
+        "*I married with him.",
+        "*I discussed about the problem."
+      ],
+      "teaching_priority": "high",
+      "recommendations": [
+        "Teach prepositions in collocations (chunks)",
+        "Use spatial diagrams for prepositions",
+        "Practice with verb-preposition combinations",
+        "Create preposition dictionaries"
+      ]
+    }
+  },
+  "vocabulary": {
+    "cognates": {
+      "true_friends": [
+        "Computer → konpyūta (コンピュータ)",
+        "Coffee → kōhī (コーヒー)",
+        "Ice cream → aisukurīmu (アイスクリーム)"
+      ],
+      "false_friends": [
+        "'Mansion' in Japanese = luxury apartment, not mansion",
+        "'Talent' in Japanese = TV personality, not ability"
+      ],
+      "teaching_notes": "Many English loanwords but katakana pronunciation differs"
+    },
+    "word_formation": {
+      "interference": "moderate",
+      "challenges": [
+        "Japanese uses compound words differently",
+        "English has many prefix-root-suffix combinations",
+        "Kanji compounds vs English phrasal verbs"
+      ],
+      "examples": [
+        "Japanese: densha (electric-train) = train",
+        "English phrasal verbs: give up, look for (no direct Japanese equivalents)"
+      ]
+    }
+  },
+  "pragmatics": {
+    "politeness": {
+      "interference": "high",
+      "challenges": [
+        "Japanese has extensive honorific system (keigo)",
+        "English politeness more situational",
+        "Directness levels differ culturally",
+        "Japanese indirectness can seem rude in English"
+      ],
+      "examples": [
+        "Japanese: 'Chotto...' (difficult request) can mean 'no'",
+        "English expects more direct yes/no",
+        "Japanese: 'It is a little difficult' = 'No, I won't'",
+        "English: 'No, I can't' (more direct)"
+      ],
+      "teaching_priority": "high",
+      "recommendations": [
+        "Teach English directness norms",
+        "Practice appropriate refusals",
+        "Contrast request strategies across cultures",
+        "Teach polite vs casual registers"
+      ]
+    },
+    "requesting": {
+      "interference": "moderate",
+      "challenges": [
+        "Japanese requests highly indirect",
+        "English modal verbs complex system",
+        "Different backchanneling conventions (aizuchi)"
+      ],
+      "examples": [
+        "Japanese uses 'eto', 'ano' (hesitation)",
+        "English uses 'um', 'uh'",
+        "Japanese frequent backchannels 'un', 'soo desu ne'",
+        "English backchannels 'uh-huh', 'really?'"
+      ],
+      "teaching_priority": "medium"
+    }
+  },
+  "pedagogical_recommendations": {
+    "sequence": [
+      {
+        "stage": "beginner (A1)",
+        "focus": [
+          "Master English vowel and consonant distinctions",
+          "Learn basic article rules",
+          "Practice subject pronoun insertion",
+          "Learn simple sentence structures (SVO)",
+          "Master do-support for questions"
+        ]
+      },
+      {
+        "stage": "elementary (A2)",
+        "focus": [
+          "Expand vowel quality discrimination",
+          "Practice irregular past tense verbs",
+          "Learn preposition collocations",
+          "Handle simple conversations",
+          "Write basic paragraphs"
+        ]
+      },
+      {
+        "stage": "intermediate (B1)",
+        "focus": [
+          "Master complex tenses (present perfect, etc.)",
+          "Use relative clauses correctly",
+          "Understand English stress and intonation",
+          "Handle longer conversations",
+          "Write organized paragraphs"
+        ]
+      },
+      {
+        "stage": "upper_intermediate (B2)",
+        "focus": [
+          "Master advanced vocabulary",
+          "Use phrasal verbs appropriately",
+          "Understand cultural pragmatics",
+          "Handle formal/informal registers",
+          "Write structured essays"
+        ]
+      }
+    ],
+    "teaching_strategies": [
+      "Use contrastive analysis explicitly (Japanese vs English)",
+      "Practice pronunciation with minimal pairs",
+      "Teach grammar with transformation drills",
+      "Use visual methods for stress patterns",
+      "Incorporate cultural learning with language",
+      "Practice with authentic materials"
+    ],
+    "common_intervention_points": [
+      "Article usage (consistent error)",
+      "Subject pronoun insertion",
+      "Do-support in questions",
+      "Vowel quality distinctions",
+      "Consonant clusters",
+      "Preposition collocations",
+      "Stress and intonation patterns"
+    ]
+  },
+  "error_prediction": {
+    "most_common_errors": [
+      "Missing or misused articles",
+      "Subject pronoun omission",
+      "Missing do-support in questions",
+      "Incorrect word order in questions",
+      "Vowel confusion (minimal pairs)",
+      "Consonant cluster reduction",
+      "Preposition errors",
+      "Plural -s omission",
+      "Tense confusion (present perfect)"
+    ],
+    "persistent_errors": [
+      "Article usage (persists to advanced levels)",
+      "Subtle vowel quality distinctions",
+      "Natural prosody and intonation",
+      "Idiomatic preposition use",
+      "Appropriate register selection"
+    ]
+  },
+  "resources": {
+    "recommended_materials": [
+      "Minimal pair audio recordings",
+      "Article usage charts and rules",
+      "Preposition collocation dictionaries",
+      "Stress pattern charts",
+      "Contrastive grammar textbooks",
+      "Pronunciation apps with visual feedback"
+    ],
+    "cultural_context": [
+      "English directness vs Japanese indirectness",
+      "Individual expression vs group harmony",
+      "Small talk and conversation patterns",
+      "Humor and cultural references",
+      "Social hierarchy differences"
+    ]
+  }
+}

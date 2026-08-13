@@ -1,0 +1,1689 @@
+openapi: 3.0.0
+info:
+  title: Multilingual Language Tutor API
+  description: |
+    REST API for the Multilingual Language Learning Coach supporting 8 languages (EN, JP, CN, KR, VN, RU, FR, TH) with research-backed SLA methodologies.
+
+    ## Features
+    - CEFR-aligned assessment and diagnostics
+    - Comprehensible input lesson generation (i+1 principle)
+    - Spaced repetition system with SuperMemo-2 algorithm
+    - Pronunciation coaching with L1 interference analysis
+    - Communicative role-play scenarios
+    - Calibrated error correction
+    - Progress tracking and adaptation
+
+    ## Authentication
+    All endpoints require Bearer token authentication.
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@multilingual-tutor.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://api.multilingual-tutor.com/v1
+    description: Production server
+  - url: https://staging-api.multilingual-tutor.com/v1
+    description: Staging server
+  - url: http://localhost:8080/v1
+    description: Development server
+
+tags:
+  - name: Learners
+    description: Learner management operations
+  - name: Assessments
+    description: CEFR diagnostics and proficiency tests
+  - name: Lessons
+    description: Lesson content and delivery
+  - name: SRS
+    description: Spaced repetition system
+  - name: Progress
+    description: Learning progress tracking
+  - name: Pronunciation
+    description: Pronunciation coaching and phonetics
+  - name: RolePlay
+    description: Communicative role-play scenarios
+  - name: Analytics
+    description: System analytics and reporting
+
+security:
+  - BearerAuth: []
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      description: Check API health status
+      tags: [System]
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthCheck'
+        '503':
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /learners:
+    post:
+      summary: Create learner
+      description: Register a new learner in the system
+      tags: [Learners]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLearnerRequest'
+      responses:
+        '201':
+          description: Learner created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Learner'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Learner already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      summary: List learners
+      description: Get list of learners with pagination and filtering
+      tags: [Learners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+        - name: native_language
+          in: query
+          schema:
+            type: string
+            enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        - name: target_language
+          in: query
+          schema:
+            type: string
+            enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+      responses:
+        '200':
+          description: List of learners
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  learners:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Learner'
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  limit:
+                    type: integer
+
+  /learners/{learner_id}:
+    get:
+      summary: Get learner details
+      description: Get detailed information about a specific learner
+      tags: [Learners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Learner details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearnerDetail'
+        '404':
+          description: Learner not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      summary: Update learner
+      description: Update learner information
+      tags: [Learners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateLearnerRequest'
+      responses:
+        '200':
+          description: Learner updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Learner'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Learner not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /learners/{learner_id}/profiles:
+    get:
+      summary: Get learner profiles
+      description: Get all language profiles for a learner
+      tags: [Learners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of learner profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LearnerProfile'
+        '404':
+          description: Learner not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /learners/{learner_id}/profiles/{language}:
+    post:
+      summary: Create language profile
+      description: Create a new language learning profile
+      tags: [Learners]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: language
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProfileRequest'
+      responses:
+        '201':
+          description: Profile created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearnerProfile'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Profile already exists for this language
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /assessments:
+    post:
+      summary: Create assessment
+      description: Create a new diagnostic or proficiency assessment
+      tags: [Assessments]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAssessmentRequest'
+      responses:
+        '201':
+          description: Assessment created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assessment'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      summary: List assessments
+      description: Get list of available assessments
+      tags: [Assessments]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [cefr_diagnostic, placement, progress, proficiency]
+        - name: level
+          in: query
+          schema:
+            type: string
+            enum: [A1, A2, B1, B2, C1, C2]
+      responses:
+        '200':
+          description: List of assessments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Assessment'
+
+  /assessments/{assessment_id}/start:
+    post:
+      summary: Start assessment
+      description: Start a new assessment session for a learner
+      tags: [Assessments]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: assessment_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id]
+              properties:
+                learner_id:
+                  type: string
+                  format: uuid
+                profile_id:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: Assessment started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentSession'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Assessment not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /assessments/{assessment_id}/submit:
+    post:
+      summary: Submit assessment response
+      description: Submit learner's responses to assessment questions
+      tags: [Assessments]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: assessment_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitAssessmentRequest'
+      responses:
+        '200':
+          description: Assessment submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentResult'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /lessons:
+    get:
+      summary: List available lessons
+      description: Get list of lessons with filtering and pagination
+      tags: [Lessons]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        - name: level
+          in: query
+          schema:
+            type: string
+            enum: [A1, A2, B1, B2, C1, C2]
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [vocabulary, grammar, integrated, pronunciation, role_play, writing, listening]
+        - name: topic
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: List of lessons
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  lessons:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Lesson'
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  limit:
+                    type: integer
+
+    post:
+      summary: Generate lesson
+      description: Generate a new lesson based on learner profile and parameters
+      tags: [Lessons]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateLessonRequest'
+      responses:
+        '200':
+          description: Lesson generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneratedLesson'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /lessons/{lesson_id}:
+    get:
+      summary: Get lesson details
+      description: Get full details of a specific lesson
+      tags: [Lessons]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: lesson_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Lesson details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonDetail'
+        '404':
+          description: Lesson not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /srs/items:
+    get:
+      summary: Get SRS items due for review
+      description: Get items scheduled for review in the next 24 hours
+      tags: [SRS]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: learner_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 50
+        - name: item_type
+          in: query
+          schema:
+            type: string
+            enum: [vocabulary, grammar, phrase, phonetic, pragmatic]
+      responses:
+        '200':
+          description: List of due SRS items
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SRSItem'
+                  total_due:
+                    type: integer
+                  next_review_time:
+                    type: string
+                    format: date-time
+
+    post:
+      summary: Add SRS items
+      description: Add new items to spaced repetition system
+      tags: [SRS]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id, items]
+              properties:
+                learner_id:
+                  type: string
+                  format: uuid
+                items:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/CreateSRSItemRequest'
+      responses:
+        '201':
+          description: Items added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items_added:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SRSItem'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /srs/items/{item_id}/review:
+    post:
+      summary: Submit SRS review
+      description: Submit quality rating for reviewed item
+      tags: [SRS]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SRSReviewRequest'
+      responses:
+        '200':
+          description: Review processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/srs/SRSReviewResult'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Item not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /srs/retention:
+    get:
+      summary: Get retention statistics
+      description: Calculate and return SRS retention rates
+      tags: [SRS]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: learner_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 30
+            description: Number of days to analyze
+      responses:
+        '200':
+          description: Retention statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionStatistics'
+
+  /pronunciation/analyze:
+    post:
+      summary: Analyze pronunciation
+      description: Get pronunciation analysis for target sounds
+      tags: [Pronunciation]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PronunciationAnalysisRequest'
+      responses:
+        '200':
+          description: Pronunciation analysis completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PronunciationAnalysisResult'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /pronunciation/challenges/{language}:
+    get:
+      summary: Get pronunciation challenges
+      description: Get pronunciation challenges for a language
+      tags: [Pronunciation]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: language
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        - name: native_language
+          in: query
+          schema:
+            type: string
+            enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+      responses:
+        '200':
+          description: Pronunciation challenges
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PronunciationChallenges'
+
+  /roleplay/scenarios:
+    get:
+      summary: List role-play scenarios
+      description: Get list of available role-play scenarios
+      tags: [RolePlay]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: language
+          in: query
+          schema:
+            type: string
+            enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        - name: level
+          in: query
+          schema:
+            type: string
+            enum: [A1, A2, B1, B2, C1, C2]
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [transactional, interactional, problem_solving, professional]
+      responses:
+        '200':
+          description: List of role-play scenarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RolePlayScenario'
+
+    post:
+      summary: Create role-play scenario
+      description: Generate a new role-play scenario
+      tags: [RolePlay]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRolePlayRequest'
+      responses:
+        '200':
+          description: Scenario created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePlayScenario'
+
+  /roleplay/scenarios/{scenario_id}/execute:
+    post:
+      summary: Execute role-play session
+      description: Execute a role-play scenario with the AI
+      tags: [RolePlay]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: scenario_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [learner_id]
+              properties:
+                learner_id:
+                  type: string
+                  format: uuid
+                profile_id:
+                  type: string
+                  format: uuid
+                duration_minutes:
+                  type: integer
+                  default: 10
+      responses:
+        '200':
+          description: Role-play session executed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePlaySession'
+
+  /progress/learner/{learner_id}:
+    get:
+      summary: Get learner progress
+      description: Get comprehensive progress data for a learner
+      tags: [Progress]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 30
+            description: Number of days to analyze
+      responses:
+        '200':
+          description: Learner progress data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearnerProgress'
+        '404':
+          description: Learner not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /progress/recommendations/{learner_id}:
+    get:
+      summary: Get learning recommendations
+      description: Get personalized learning recommendations
+      tags: [Progress]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: learner_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Learning recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LearningRecommendation'
+
+  /analytics/system:
+    get:
+      summary: Get system analytics
+      description: Get system-wide analytics and metrics
+      tags: [Analytics]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: start_date
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: metric_type
+          in: query
+          schema:
+            type: string
+            enum: [usage, performance, retention, engagement, quality]
+      responses:
+        '200':
+          description: System analytics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemAnalytics'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    HealthCheck:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unhealthy]
+        timestamp:
+          type: string
+          format: date-time
+        version:
+          type: string
+        checks:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              status:
+                type: string
+              message:
+                type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        details:
+          type: object
+        timestamp:
+          type: string
+          format: date-time
+
+    CreateLearnerRequest:
+      type: object
+      required: [username, native_language]
+      properties:
+        email:
+          type: string
+          format: email
+        username:
+          type: string
+          minLength: 3
+          maxLength: 100
+        native_language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        weekly_time_commitment_minutes:
+          type: integer
+          minimum: 30
+          maximum: 1000
+          default: 180
+
+    Learner:
+      type: object
+      properties:
+        learner_id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        email:
+          type: string
+        native_language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        created_at:
+          type: string
+          format: date-time
+        last_active:
+          type: string
+          format: date-time
+        account_status:
+          type: string
+          enum: [active, suspended, deleted]
+
+    LearnerDetail:
+      allOf:
+        - $ref: '#/components/schemas/Learner'
+        - type: object
+          properties:
+            profiles:
+              type: array
+              items:
+                $ref: '#/components/schemas/LearnerProfile'
+            total_study_time:
+              type: integer
+            total_sessions:
+              type: integer
+
+    CreateProfileRequest:
+      type: object
+      required: [target_language]
+      properties:
+        target_language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        initial_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        learning_goals:
+          type: array
+          items:
+            type: string
+        weekly_commitment:
+          type: integer
+
+    LearnerProfile:
+      type: object
+      properties:
+        profile_id:
+          type: string
+          format: uuid
+        learner_id:
+          type: string
+          format: uuid
+        target_language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        overall_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        listening_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        reading_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        speaking_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        writing_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        overall_confidence:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        last_assessment_date:
+          type: string
+          format: date-time
+        learning_goals:
+          type: array
+          items:
+            type: string
+
+    CreateAssessmentRequest:
+      type: object
+      required: [language, assessment_type, title]
+      properties:
+        language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        assessment_type:
+          type: string
+          enum: [cefr_diagnostic, placement, progress, proficiency]
+        cefr_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        skill_focus:
+          type: string
+          enum: [listening, reading, speaking, writing, integrated]
+        title:
+          type: string
+        description:
+          type: string
+        duration_minutes:
+          type: integer
+          default: 30
+        sections:
+          type: array
+        questions:
+          type: array
+        scoring_rubric:
+          type: object
+
+    Assessment:
+      type: object
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+        language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        assessment_type:
+          type: string
+          enum: [cefr_diagnostic, placement, progress, proficiency]
+        title:
+          type: string
+        duration_minutes:
+          type: integer
+        quality_status:
+          type: string
+          enum: [draft, reviewed, approved, active, deprecated]
+
+    GenerateLessonRequest:
+      type: object
+      required: [learner_id, language, level, topic]
+      properties:
+        learner_id:
+          type: string
+          format: uuid
+        language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        topic:
+          type: string
+        lesson_type:
+          type: string
+          enum: [vocabulary, grammar, integrated, pronunciation, role_play, writing, listening]
+        duration_minutes:
+          type: integer
+          default: 20
+          minimum: 10
+          maximum: 60
+        include_srs:
+          type: boolean
+          default: true
+        focus:
+          type: string
+          enum: [comprehensible_input, communicative, fluency, accuracy]
+
+    GeneratedLesson:
+      type: object
+      properties:
+        lesson_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        learning_objectives:
+          type: array
+          items:
+            type: string
+        duration_minutes:
+          type: integer
+        content:
+          type: object
+        srs_items:
+          type: array
+          items:
+            type: object
+        adaptations:
+          type: array
+          items:
+            type: string
+
+    Lesson:
+      type: object
+      properties:
+        lesson_id:
+          type: string
+          format: uuid
+        language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        cefr_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        lesson_type:
+          type: string
+          enum: [vocabulary, grammar, integrated, pronunciation, role_play, writing, listening]
+        topic:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        duration_minutes:
+          type: integer
+        difficulty_score:
+          type: number
+        usage_count:
+          type: integer
+
+    LessonDetail:
+      allOf:
+        - $ref: '#/components/schemas/Lesson'
+        - type: object
+          properties:
+            learning_objectives:
+              type: array
+              items:
+                type: string
+            structure:
+              type: object
+              properties:
+                warm_up:
+                  type: object
+                core_content:
+                  type: object
+                practice:
+                  type: object
+                production:
+                  type: object
+                wrap_up:
+                  type: object
+            content:
+              type: object
+            resources:
+              type: array
+            methodology_references:
+              type: array
+              items:
+                type: string
+
+    SRSItem:
+      type: object
+      properties:
+        item_id:
+          type: string
+          format: uuid
+        item:
+          type: string
+        translation:
+          type: string
+        context_example:
+          type: string
+        item_type:
+          type: string
+          enum: [vocabulary, grammar, phrase, phonetic, pragmatic]
+        next_review_at:
+          type: string
+          format: date-time
+        interval_days:
+          type: integer
+        ease_factor:
+          type: number
+          format: float
+        repetitions:
+          type: integer
+        success_rate:
+          type: number
+          format: float
+
+    CreateSRSItemRequest:
+      type: object
+      required: [item, translation, item_type]
+      properties:
+        item:
+          type: string
+        translation:
+          type: string
+        context_example:
+          type: string
+        item_type:
+          type: string
+          enum: [vocabulary, grammar, phrase, phonetic, pragmatic]
+        difficulty_band:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        tags:
+          type: array
+          items:
+            type: string
+
+    SRSReviewRequest:
+      type: object
+      required: [quality]
+      properties:
+        quality:
+          type: integer
+          minimum: 0
+          maximum: 5
+          description: 0=failure, 5=perfect
+        response_time_seconds:
+          type: integer
+        review_method:
+          type: string
+          enum: [active_recall, cued_recall, recognition, production]
+
+    SRSReviewResult:
+      type: object
+      properties:
+        item_id:
+          type: string
+          format: uuid
+        next_review_at:
+          type: string
+          format: date-time
+        new_interval_days:
+          type: integer
+        new_ease_factor:
+          type: number
+          format: float
+        new_repetitions:
+          type: integer
+        updated_success_rate:
+          type: number
+          format: float
+
+    RetentionStatistics:
+      type: object
+      properties:
+        learner_id:
+          type: string
+          format: uuid
+        period_days:
+          type: integer
+        overall_retention_rate:
+          type: number
+          format: float
+        total_reviews:
+          type: integer
+        successful_reviews:
+          type: integer
+        retention_by_item_type:
+          type: object
+          additionalProperties:
+            type: number
+          format: float
+        retention_by_difficulty:
+          type: object
+          additionalProperties:
+            type: number
+          format: float
+
+    PronunciationAnalysisRequest:
+      type: object
+      required: [language, target_sound]
+      properties:
+        language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        native_language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        target_sound:
+          type: string
+        word_or_phrase:
+          type: string
+        analysis_focus:
+          type: string
+          enum: [position, manner, voicing, tone, stress, intonation]
+
+    PronunciationAnalysisResult:
+      type: object
+      properties:
+        target_sound:
+          type: string
+        ipa_transcription:
+          type: string
+        challenges:
+          type: array
+          items:
+            type: object
+            properties:
+              aspect:
+                type: string
+              issue:
+                type: string
+              severity:
+                type: string
+        practice_recommendations:
+          type: array
+          items:
+            type: string
+        l1_interference:
+          type: object
+          properties:
+            detected:
+            type: boolean
+            source:
+              type: string
+            strategies:
+              type: array
+              items:
+                type: string
+
+    PronunciationChallenges:
+      type: object
+      properties:
+        language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        challenges:
+          type: array
+          items:
+            type: object
+            properties:
+              category:
+                type: string
+              description:
+                type: string
+              difficulty_level:
+                type: string
+              common_errors:
+                type: array
+                items:
+                  type: string
+
+    RolePlayScenario:
+      type: object
+      properties:
+        scenario_id:
+          type: string
+          format: uuid
+        language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        cefr_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        scenario_type:
+          type: string
+          enum: [transactional, interactional, problem_solving, professional]
+        context:
+          type: string
+        learner_role:
+          type: string
+        ai_role:
+          type: string
+        information_gap:
+          type: string
+        language_functions:
+          type: array
+          items:
+            type: string
+        success_criteria:
+          type: array
+          items:
+            type: string
+        duration_minutes:
+          type: integer
+
+    CreateRolePlayRequest:
+      type: object
+      required: [language, cefr_level, scenario_type]
+      properties:
+        language:
+          type: string
+          enum: [EN, JP, CN, KR, VN, RU, FR, TH]
+        cefr_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        scenario_type:
+          type: string
+          enum: [transactional, interactional, problem_solving, professional]
+        context:
+          type: string
+        duration_minutes:
+          type: integer
+          default: 10
+        complexity_level:
+          type: string
+          enum: [structured, semi_structured, open]
+          default: semi_structured
+
+    RolePlaySession:
+      type: object
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        scenario_id:
+          type: string
+          format: uuid
+        started_at:
+          type: string
+          format: date-time
+        learner_messages:
+          type: array
+          items:
+            type: object
+        ai_messages:
+          type: array
+          items:
+            type: object
+        completed:
+          type: boolean
+        success_criteria_met:
+          type: array
+          items:
+            type: string
+        performance_notes:
+          type: array
+          items:
+            type: string
+
+    LearningRecommendation:
+      type: object
+      properties:
+        recommendation_id:
+          type: string
+          format: uuid
+        category:
+          type: string
+          enum: [difficulty, practice_type, frequency, focus, methodology]
+        recommendation:
+          type: string
+        rationale:
+          type: string
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        status:
+          type: string
+          enum: [pending, acknowledged, accepted, rejected, implemented, expired]
+        created_at:
+          type: string
+          format: date-time
+
+    LearnerProgress:
+      type: object
+      properties:
+        learner_id:
+          type: string
+          format: uuid
+        analysis_period_days:
+          type: integer
+        overall_level:
+          type: string
+          enum: [A1, A2, B1, B2, C1, C2]
+        skill_levels:
+          type: object
+          properties:
+            listening:
+              type: object
+              properties:
+                level:
+                  type: string
+                  enum: [A1, A2, B1, B2, C1, C2]
+                confidence:
+                  type: number
+                format: float
+            reading:
+              type: object
+              properties:
+                level:
+                  type: string
+                  enum: [A1, A2, B1, B2, C1, C2]
+                confidence:
+                  type: number
+                format: float
+            speaking:
+              type: object
+              properties:
+                level:
+                  type: string
+                  enum: [A1, A2, B1, B2, C1, C2]
+                confidence:
+                  type: number
+                format: float
+            writing:
+              type: object
+              properties:
+                level:
+                  type: string
+                  enum: [A1, A2, B1, B2, C1, C2]
+                confidence:
+                  type: number
+                format: float
+        study_statistics:
+          type: object
+          properties:
+            total_sessions:
+              type: integer
+            total_study_minutes:
+              type: integer
+            average_satisfaction:
+              type: number
+            average_session_duration:
+              type: number
+        srs_statistics:
+          type: object
+          properties:
+            active_items:
+              type: integer
+            total_reviews:
+              type: integer
+            retention_rate:
+              type: number
+              format: float
+        error_patterns:
+          type: array
+          items:
+            type: object
+        recommendations:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningRecommendation'
+
+    SystemAnalytics:
+      type: object
+      properties:
+        period:
+          type: object
+          properties:
+            start_date:
+              type: string
+              format: date
+            end_date:
+              type: string
+              format: date
+        metrics:
+          type: object
+          properties:
+            total_learners:
+              type: integer
+            active_learners:
+              type: integer
+            total_sessions:
+              type: integer
+            total_study_hours:
+              type: number
+            average_satisfaction:
+              type: number
+            overall_retention_rate:
+              type: number
+        performance:
+          type: object
+          properties:
+            api_response_time_ms:
+              type: object
+            database_query_time_ms:
+              type: object
+            error_rate:
+              type: number
+        engagement:
+          type: object
+          properties:
+            daily_active_users:
+              type: array
+              items:
+                type: number
+            session_completion_rate:
+              type: number
+            average_session_duration:
+              type: number
+        quality:
+          type: object
+          properties:
+            lesson_quality_rating:
+              type: number
+            assessment_success_rate:
+              type: number
+            recommendation_acceptance_rate:
+              type: number
